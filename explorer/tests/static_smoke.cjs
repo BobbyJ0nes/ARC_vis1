@@ -7,7 +7,7 @@ const os = require('node:os');
 let pw;
 try { pw = require('playwright'); } catch { pw = require(path.join(os.homedir(), 'AppData/Roaming/npm/node_modules/playwright')); }
 const root = path.resolve(__dirname, '../../docs');
-const out = path.resolve(__dirname, '../test-results'); fs.mkdirSync(out, { recursive: true });
+const out = path.resolve(__dirname, '../../artifacts/validation'); fs.mkdirSync(out, { recursive: true });
 const prefix = '/ARC_vis1/';
 const mime = { '.html':'text/html', '.js':'text/javascript', '.css':'text/css', '.svg':'image/svg+xml', '.json':'application/json', '.mp4':'video/mp4' };
 const requests = [], checks = [], errors = [];

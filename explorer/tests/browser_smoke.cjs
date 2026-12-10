@@ -1,13 +1,13 @@
 /* End-to-end checks with the installed Playwright package and local Chrome/Edge.
  * Start python explorer/server.py first; then node explorer/tests/browser_smoke.cjs.
- * Screenshots and results are written to explorer/test-results/.
+ * Screenshots and results are written to artifacts/validation/.
  */
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const os = require('node:os');
 const root = path.resolve(__dirname, '..');
-const resultDir = path.join(root, 'test-results');
+const resultDir = path.resolve(root, '../artifacts/validation');
 fs.mkdirSync(resultDir, { recursive: true });
 let playwright;
 try { playwright = require('playwright'); }

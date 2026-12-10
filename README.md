@@ -36,13 +36,15 @@ Open `http://localhost:8080/`. This uses only the committed static files.
 
 ## Develop against the original local dataset
 
-If you have the original training data at `arc-hackathon/arc-hackathon/`:
+If you have the original training data at `data/training/`:
 
 ```sh
 python explorer/server.py
 ```
 
-Open `http://127.0.0.1:8765/`. SQLite is opened read-only. See [`explorer/README.md`](explorer/README.md) for details.
+Open `http://127.0.0.1:8765/`. SQLite is opened read-only. An optional `ARC_DATA_DIR` environment variable can point to the folder containing both databases and video folders; legacy extraction paths still work. See [`explorer/README.md`](explorer/README.md) for details.
+
+New agents should read [`AGENTS.md`](AGENTS.md). A full local transfer also includes `START_HERE.md`, `context/` and `logs/conversations/`; these private handoff materials and the original data are deliberately absent from this public repository. A Git clone alone is not the complete research workspace.
 
 ## Rebuild the browser edition
 

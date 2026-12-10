@@ -5,7 +5,7 @@ const os = require('node:os');
 let pw;
 try { pw = require('playwright'); } catch { pw = require(path.join(os.homedir(), 'AppData/Roaming/npm/node_modules/playwright')); }
 const BASE = process.env.ARC_URL || 'http://127.0.0.1:8765';
-const out = path.resolve(__dirname, '../test-results');
+const out = path.resolve(__dirname, '../../artifacts/validation');
 fs.mkdirSync(out, { recursive: true });
 const chrome = [process.env.CHROME_PATH, 'C:/Program Files/Google/Chrome/Application/chrome.exe', 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'].find(p => p && fs.existsSync(p));
 (async () => {

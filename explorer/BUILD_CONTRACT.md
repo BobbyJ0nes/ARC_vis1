@@ -10,7 +10,7 @@ Build an intuitive, polished, local-only visual explorer connecting raw SQLite b
 - Coordinator handles integration, README, browser testing, and shared contract. Do not edit other owners' files. Read the actual data README and analysis audit for context.
 
 ## Runtime
-Python standard-library HTTP server (ThreadingHTTPServer, bind 127.0.0.1, default port 8765), SQLite read-only. Vanilla modern JS ES modules, CSS and HTML; no bundler or external packages. `python explorer/server.py` runs from any working directory. Database root is `arc-hackathon/arc-hackathon/` relative to repository root. Only training datasets.
+Python standard-library HTTP server (ThreadingHTTPServer, bind 127.0.0.1, default port 8765), SQLite read-only. Vanilla modern JS ES modules, CSS and HTML; no bundler or external packages. `python explorer/server.py` runs from any working directory. Database root is `data/training/` relative to repository root, resolved by `project_paths.py`; `ARC_DATA_DIR` overrides it and legacy extraction locations remain supported. Only training datasets.
 
 ## HTTP API (fixed shared contract)
 `GET /api/health` -> {"ok": true}

@@ -12,7 +12,7 @@ python explorer/server.py
 
 Open **http://127.0.0.1:8765**. On Windows you can also run `explorer/start.cmd`.
 
-Python's standard library is sufficient: no pip install, npm install, bundler or internet connection is needed at runtime. Keep the existing `arc-hackathon/arc-hackathon/` folder in place. Stop the server with Ctrl+C. The server binds to loopback, not the local network.
+Python's standard library is sufficient: no pip install, npm install, bundler or internet connection is needed at runtime. Keep the original dataset in `data/training/`, or set `ARC_DATA_DIR` to the folder containing both databases and video folders. Legacy extraction locations are still recognised. Stop the server with Ctrl+C. The server binds to loopback, not the local network.
 
 ## A useful first walkthrough
 
@@ -78,7 +78,10 @@ Only the two original **training SQLite databases** are browsable. The test arch
 - `static/theme.css`, `theme.js` — full dark palette and persistent theme selection.
 - `tests/` — automated checks.
 - `BUILD_CONTRACT.md` — component/API contract used by the implementation agents.
-- `agent-runs/` — workhorse launch script, run attribution, summaries and source checksums.
+- `project_paths.py` — canonical/legacy dataset discovery and `ARC_DATA_DIR` override.
+- `../logs/agent-runs/` — local historical workhorse launch scripts, attribution, summaries and initial checksums; not part of the public repository.
+- `../artifacts/validation/` — local test reports and screenshots.
+- `../START_HERE.md` and `../context/` — full-workspace agent handoff, when supplied.
 
 ## Checks
 
@@ -94,12 +97,12 @@ With the already-installed Playwright package and local Chrome/Edge, run the ser
 node explorer/tests/browser_smoke.cjs
 ```
 
-This exercises **32 browser checks** including playback, manual sync, inconsistent clocks, missing observations, stepping tied timestamps, missing video, filters, responsive layout and no external runtime requests. Screenshots and results go to `test-results/`. Playwright is a testing dependency only, not required to run the app.
+This exercises **32 browser checks** including playback, manual sync, inconsistent clocks, missing observations, stepping tied timestamps, missing video, filters, responsive layout and no external runtime requests. Screenshots and results go to `../artifacts/validation/`. Playwright is a testing dependency only, not required to run the app.
 
 The follow-up suite `node explorer/tests/refinements_smoke.cjs` checks decoded, non-black video frames, actual playback, all three catch cameras, the delivery 6 iPhone 17 clip, video discovery, camera movement without timeline changes, reset, dark-mode persistence and mobile layout.
 
-The API/exporter opens SQLite read-only, and tests compare source-file fingerprints before and after export. Training-table values were also checked against the original archive. Initial local SHA-256 references are kept in the untracked `agent-runs/source_checksums.json`.
+The API/exporter opens SQLite read-only, and tests compare source-file fingerprints before and after export. Training-table values were also checked against the original archive. Initial local SHA-256 references are kept in the untracked `../logs/agent-runs/source_checksums.json`.
 
 ## Implementation attribution
 
-Three parallel Pi processes were explicitly launched through **OpenRouter / `deepseek/deepseek-v4.1-flash`**, thinking **high**, with separate ownership for backend, interface and visualisation. The **Codex connection / `gpt-6-astra`** coordinator specified the shared contract, integrated and corrected the work, and performed end-to-end verification. See `agent-runs/runs.json` for the actual process/model records. The mouse-camera and dark-theme follow-up used two further parallel DeepSeek v4.1 Flash Pi agents; their run records are in `agent-runs/refinement-runs.json`. The coordinator handled video discovery/playback fixes and integration tests.
+Three parallel Pi processes were explicitly launched through **OpenRouter / `deepseek/deepseek-v4.1-flash`**, thinking **high**, with separate ownership for backend, interface and visualisation. The **Codex connection / `gpt-6-astra`** coordinator specified the shared contract, integrated and corrected the work, and performed end-to-end verification. See `../logs/agent-runs/runs.json` in the full local workspace for the actual process/model records. The mouse-camera and dark-theme follow-up used two further parallel DeepSeek v4.1 Flash Pi agents; their run records are in `../logs/agent-runs/refinement-runs.json`. The coordinator handled video discovery/playback fixes and integration tests.

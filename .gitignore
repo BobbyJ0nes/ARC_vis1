@@ -3,9 +3,12 @@
 !/.gitignore
 !/.gitattributes
 !/README.md
+!/AGENTS.md
 !/explorer/
 !/docs/
 
+# data/, references/, context/, logs/, analysis/, artifacts/, handoff/ and
+# START_HERE.md are intentionally NOT allowlisted: full local handoff only.
 # Local agent sessions, diagnostics, screenshots and build caches stay private.
 /explorer/agent-runs/
 /explorer/test-results/

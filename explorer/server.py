@@ -33,12 +33,14 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import unquote, urlparse
 
+from project_paths import training_data_dir
+
 # --------------------------------------------------------------------------
 # Paths / constants
 # --------------------------------------------------------------------------
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-DATA_ROOT = REPO_ROOT / "arc-hackathon" / "arc-hackathon"
+DATA_ROOT = training_data_dir()
 STATIC_DIR = Path(__file__).resolve().parent / "static"
 
 DATASET_ORDER = ("catches", "lbw")
