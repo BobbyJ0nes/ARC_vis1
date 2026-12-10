@@ -334,6 +334,9 @@ class FfmpegCommandTests(unittest.TestCase):
         # thread limits may appear earlier as input options.
         self.assertEqual(self._last_value("-threads"), "2")
 
+    def test_variable_frame_rate_webm_keeps_demuxer_timebase(self):
+        self.assertEqual(self._value("-enc_time_base:v"), "demux")
+
     def test_scale_fits_and_never_upscales(self):
         vf = self._value("-vf")
         self.assertIn("min(1280,iw)", vf)

@@ -1,0 +1,396 @@
+/* =========================================================================
+   ARC / FIELDNOTES — dark mode theme (additive layer)
+   Loaded AFTER styles.css. Contains:
+     1. The #themeToggle header button (light + dark).
+     2. Ancillary components the parent may add (video actions, loading,
+        availability, view tools, library video toggle).
+     3. A full dark override that retints every color token and every
+        hardcoded light surface. No inversion / filter hacks.
+   New file only — existing files are untouched.
+   ========================================================================= */
+
+html { color-scheme: light; }
+html[data-theme="dark"] { color-scheme: dark; }
+
+/* ============================================================ Theme toggle */
+#themeToggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  gap: 6px;
+  border: 1px solid var(--rule-strong);
+  background: var(--paper-2);
+  color: var(--ink);
+  border-radius: var(--radius-sm);
+  padding: 6px 10px;
+  font-size: 12.5px;
+  font-weight: 650;
+  line-height: 1.2;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background .13s ease, border-color .13s ease, color .13s ease;
+}
+#themeToggle:hover { background: var(--paper-3); border-color: var(--ink-soft); }
+#themeToggle:active { transform: translateY(1px); }
+#themeToggle[aria-pressed="true"] {
+  background: var(--teal-soft);
+  border-color: var(--teal);
+  color: var(--teal-deep);
+}
+
+/* Free up topbar room for the toggle; styles.css already does this <560px. */
+@media (max-width: 1100px) {
+  .brand-tag { display: none; }
+}
+@media (max-width: 560px) {
+  #themeToggle { padding: 6px 8px; font-size: 11.5px; }
+  .topbar { gap: 8px; }
+  .topbar-brand { gap: 6px; }
+  .brand-name { font-size: 11.5px; letter-spacing: .08em; }
+  .topbar-status { display: none; }
+}
+
+/* ==================================================== Ancillary components
+   Optional hooks the parent may introduce. Styled for both themes so the
+   markup degrades gracefully whether or not dark mode is active. */
+.video-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.library-video-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12.5px;
+  font-weight: 650;
+  color: var(--ink-soft);
+  cursor: pointer;
+  user-select: none;
+}
+.library-video-toggle:hover { color: var(--ink); }
+.library-video-toggle input[type="checkbox"] {
+  width: 15px;
+  height: 15px;
+  margin: 0;
+  flex: none;
+  accent-color: var(--teal);
+}
+[data-theme="dark"] .library-video-toggle input[type="checkbox"] { color-scheme: dark; }
+.video-loading {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 16px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--stage-ink-soft);
+  background: rgba(5, 8, 10, .72);
+}
+.video-wrap .video-loading .spinner {
+  border-color: var(--stage-ink-soft);
+  border-top-color: var(--teal);
+}
+.video-availability {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-faint);
+}
+.view-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.view-tools .btn { padding: 5px 9px; font-size: 12px; }
+.view-tools .segmented { width: auto; }
+
+/* ========================================================== Dark palette
+   Same custom-property names as styles.css so existing components retint
+   automatically. Rich dark ink with high-contrast teal / orange. */
+:root[data-theme="dark"] {
+  /* Shell surfaces — page darkest, panels raised, paper-3 hover/track. */
+  --paper: #0c1116;
+  --paper-2: #161d24;
+  --paper-3: #1f2833;
+  --ink: #eef3f3;
+  --ink-2: #cad5d8;
+  --ink-soft: #b3c0c6;
+  --ink-faint: #93a3ac;
+  --rule: #2b3641;
+  --rule-strong: #3d4a55;
+
+  /* Accents — bright teal for focus fills, brighter teal for emphasis text. */
+  --teal: #34d3c4;
+  --teal-deep: #7cebe0;
+  --teal-soft: #0f2f2d;
+  --orange: #ff9d52;
+  --orange-soft: #3a2413;
+
+  /* Dark stage stays dark. */
+  --stage: #0e1418;
+  --stage-2: #131b20;
+  --stage-rule: #2a353c;
+  --stage-ink: #e8ecec;
+  --stage-ink-soft: #9aa6ab;
+
+  /* Semantic */
+  --ok: #4ddb97;
+  --warn: #f3b64f;
+  --bad: #ff7d6e;
+  --focus: #6cb8ff;
+
+  --shadow: 0 1px 2px rgba(0, 0, 0, .5), 0 12px 34px -18px rgba(0, 0, 0, .8);
+}
+
+/* ------------------------------------------------------------- Topbar */
+[data-theme="dark"] .topbar {
+  background: rgba(12, 17, 22, .88);
+  border-bottom-color: var(--rule);
+}
+
+/* ------------------------------------------------------------- Buttons */
+[data-theme="dark"] .btn { background: var(--paper-2); color: var(--ink); border-color: var(--rule-strong); }
+[data-theme="dark"] .btn:hover { background: var(--paper-3); border-color: var(--ink-soft); }
+[data-theme="dark"] .btn-ghost { background: transparent; border-color: var(--rule); }
+[data-theme="dark"] .btn-ghost:hover { background: var(--paper-3); }
+[data-theme="dark"] .btn-accent {
+  background: var(--teal);
+  border-color: var(--teal);
+  color: #062523;
+}
+[data-theme="dark"] .btn-accent:hover {
+  background: var(--teal-deep);
+  border-color: var(--teal-deep);
+  color: #062523;
+}
+[data-theme="dark"] .btn-toggle[aria-pressed="true"] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+[data-theme="dark"] .btn-play { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+[data-theme="dark"] .btn-play:hover { background: var(--ink-soft); border-color: var(--ink-soft); }
+
+/* ------------------------------------------------------------- Inputs */
+[data-theme="dark"] .text-input,
+[data-theme="dark"] .select-input,
+[data-theme="dark"] .num-input {
+  background: var(--paper);
+  color: var(--ink);
+  border-color: var(--rule-strong);
+}
+[data-theme="dark"] .text-input::placeholder { color: var(--ink-faint); }
+[data-theme="dark"] .text-input:focus,
+[data-theme="dark"] .select-input:focus,
+[data-theme="dark"] .num-input:focus {
+  outline-color: var(--focus);
+  border-color: var(--focus);
+}
+
+/* --------------------------------------------------- Segmented / pills */
+[data-theme="dark"] .segmented { background: var(--paper-3); border-color: var(--rule); }
+[data-theme="dark"] .segmented button { color: var(--ink-soft); }
+[data-theme="dark"] .segmented button:hover { color: var(--ink); }
+[data-theme="dark"] .segmented button[aria-selected="true"],
+[data-theme="dark"] .segmented button[aria-pressed="true"] {
+  background: #2b3641;
+  color: var(--ink);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .35);
+}
+[data-theme="dark"] .pill {
+  background: var(--paper-2);
+  color: var(--ink-soft);
+  border-color: var(--rule-strong);
+}
+[data-theme="dark"] .pill:hover { color: var(--ink); border-color: var(--ink-soft); }
+[data-theme="dark"] .pill[aria-pressed="true"] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+
+/* ------------------------------------------------- Sidebar / event list */
+[data-theme="dark"] .count-badge { background: var(--paper-3); color: var(--ink-soft); border-color: var(--rule); }
+[data-theme="dark"] .event-card:hover { background: var(--paper-3); }
+[data-theme="dark"] .event-card[aria-current="true"] {
+  background: var(--paper-2);
+  border-color: var(--teal);
+  box-shadow: inset 3px 0 0 var(--teal);
+}
+[data-theme="dark"] .event-card[aria-current="true"] .ev-num { color: var(--teal-deep); }
+[data-theme="dark"] .featured-btn { color: var(--ink-2); border-color: var(--rule-strong); }
+[data-theme="dark"] .featured-btn:hover {
+  border-color: var(--teal);
+  color: var(--teal-deep);
+  background: var(--teal-soft);
+}
+[data-theme="dark"] .featured-btn[aria-current="true"] {
+  background: var(--teal);
+  border-color: var(--teal-deep);
+  color: #062523;
+}
+[data-theme="dark"] .switch { color: var(--ink-soft); }
+[data-theme="dark"] .switch-track { background: var(--rule-strong); }
+[data-theme="dark"] .switch-thumb { background: #eef2f2; box-shadow: 0 1px 2px rgba(0, 0, 0, .55); }
+
+/* ------------------------------------------------- Badges / sync chips */
+[data-theme="dark"] .badge-catch {
+  background: var(--teal-soft);
+  color: var(--teal-deep);
+  border-color: #1f5450;
+}
+[data-theme="dark"] .badge-bounce {
+  background: var(--orange-soft);
+  color: var(--orange);
+  border-color: #6b3d1c;
+}
+[data-theme="dark"] .badge-unsure {
+  background: #2f2a1c;
+  color: #e8cf8f;
+  border-color: #4d4427;
+}
+[data-theme="dark"] .badge-unlabelled {
+  background: var(--paper-3);
+  color: var(--ink-faint);
+  border-color: var(--rule);
+}
+[data-theme="dark"] .badge-session {
+  background: #1c2a38;
+  color: #9fc2e4;
+  border-color: #2f4560;
+}
+[data-theme="dark"] .badge-video {
+  background: transparent;
+  color: var(--ink-soft);
+  border-color: var(--rule);
+}
+[data-theme="dark"] .badge-warn {
+  background: #3a1c1a;
+  color: var(--bad);
+  border-color: #5c2b27;
+}
+[data-theme="dark"] .sync-badge {
+  background: var(--paper-3);
+  color: var(--ink-soft);
+  border-color: var(--rule);
+}
+[data-theme="dark"] .sync-badge[data-sync="clock"] {
+  background: var(--teal-soft);
+  color: var(--teal-deep);
+  border-color: #1f5450;
+}
+[data-theme="dark"] .sync-badge[data-sync="manual"] {
+  background: var(--orange-soft);
+  color: var(--orange);
+  border-color: #6b3d1c;
+}
+[data-theme="dark"] .sync-badge[data-sync="none"] {
+  background: var(--paper-3);
+  color: var(--ink-faint);
+}
+
+/* ------------------------------------------------------------- Banners */
+[data-theme="dark"] .global-banner {
+  background: var(--orange-soft);
+  border-color: #6b3d1c;
+  color: #ffd9b3;
+}
+[data-theme="dark"] .global-banner[data-kind="error"] {
+  background: #3a1c1a;
+  border-color: #5c2b27;
+  color: #ffc4bb;
+}
+
+/* --------------------------------------------------- Story / meta / chips */
+[data-theme="dark"] .story { border-bottom-color: var(--rule); }
+[data-theme="dark"] .chip {
+  background: var(--paper-2);
+  color: var(--ink-soft);
+  border-color: var(--rule);
+}
+[data-theme="dark"] .chip strong { color: var(--ink); }
+/* chip dots get an inline background from app.js; ring them for contrast. */
+[data-theme="dark"] .chip .chip-dot { box-shadow: 0 0 0 1.5px rgba(255, 255, 255, .3); }
+[data-theme="dark"] .story-meta { background: var(--rule); border-color: var(--rule); }
+[data-theme="dark"] .story-meta > div { background: var(--paper-2); }
+[data-theme="dark"] .story-meta dt { color: var(--ink-faint); }
+[data-theme="dark"] .story-meta dd { color: var(--ink); }
+
+/* --------------------------------------------------------- Panels / feet */
+[data-theme="dark"] .panel,
+[data-theme="dark"] .transport {
+  background: var(--paper-2);
+  border-color: var(--rule);
+  box-shadow: var(--shadow);
+}
+[data-theme="dark"] .panel-head,
+[data-theme="dark"] .panel-foot,
+[data-theme="dark"] .video-controls { border-color: var(--rule); }
+[data-theme="dark"] .state-overlay { background: var(--paper-2); border-color: var(--rule-strong); color: var(--ink-soft); }
+[data-theme="dark"] .spinner { border-color: var(--rule-strong); border-top-color: var(--teal); }
+
+/* ----------------------------------------------------------- Transport */
+[data-theme="dark"] .scrubber { background: var(--paper-3); border-color: var(--rule); }
+[data-theme="dark"] .scrubber::-webkit-slider-thumb { border-color: var(--paper); }
+[data-theme="dark"] .scrubber::-moz-range-thumb { border-color: var(--paper); }
+[data-theme="dark"] .marker .tick { background: var(--ink-faint); }
+[data-theme="dark"] .marker .mk-label { color: var(--ink-faint); }
+[data-theme="dark"] .marker[data-kind="bounce"] .mk-label { color: var(--teal-deep); }
+[data-theme="dark"] .marker[data-kind="bounce"] .tick { background: var(--teal); }
+[data-theme="dark"] .marker[data-kind="release"] .tick,
+[data-theme="dark"] .marker[data-kind="throw"] .tick { background: var(--orange); }
+[data-theme="dark"] .marker[data-kind="release"] .mk-label,
+[data-theme="dark"] .marker[data-kind="throw"] .mk-label { color: var(--orange); }
+[data-theme="dark"] .marker[data-kind="contact"] .tick { background: var(--bad); }
+[data-theme="dark"] .marker[data-kind="contact"] .mk-label { color: var(--bad); }
+[data-theme="dark"] .marker:hover .tick { background: var(--ink); }
+[data-theme="dark"] .marker-cursor { background: var(--ink); }
+
+/* ------------------------------------------------------------- Readouts */
+[data-theme="dark"] .readout-grid { background: var(--rule); border-top-color: var(--rule); }
+[data-theme="dark"] .readout { background: var(--paper-2); }
+[data-theme="dark"] .readout .ro-label { color: var(--ink-faint); }
+[data-theme="dark"] .readout .ro-value { color: var(--ink); }
+[data-theme="dark"] .readout .ro-sub { color: var(--ink-faint); }
+[data-theme="dark"] .readout[data-state="bad"] .ro-value { color: var(--bad); }
+[data-theme="dark"] .readout[data-state="warn"] .ro-value { color: var(--warn); }
+[data-theme="dark"] .readout[data-state="ok"] .ro-value { color: var(--ok); }
+
+/* --------------------------------------------------- Quality / warnings */
+[data-theme="dark"] .q-chip { background: var(--paper-2); border-color: var(--rule); color: var(--ink-soft); }
+[data-theme="dark"] .q-chip .q-val { color: var(--ink); }
+[data-theme="dark"] .q-chip[data-state="warn"] { background: #2b2112; border-color: #6b3d1c; }
+[data-theme="dark"] .q-chip[data-state="warn"] .q-val { color: var(--warn); }
+[data-theme="dark"] .q-chip[data-state="bad"] { background: #2f1816; border-color: #5c2b27; }
+[data-theme="dark"] .q-chip[data-state="bad"] .q-val { color: var(--bad); }
+[data-theme="dark"] .warning-list li {
+  background: #2b2112;
+  border-color: #6b3d1c;
+  color: #ffd9b3;
+}
+
+/* ------------------------------------------------------------- Context */
+[data-theme="dark"] .context-card { border-left-color: var(--teal); }
+[data-theme="dark"] .context-card h3 { color: var(--teal-deep); }
+[data-theme="dark"] .context-card p { color: var(--ink-soft); }
+[data-theme="dark"] .context-card p strong { color: var(--ink); }
+[data-theme="dark"] .page-foot { border-top-color: var(--rule); }
+
+/* ------------------------------------------------------- Misc / links */
+[data-theme="dark"] .skip-link { background: var(--ink); color: var(--paper); }
+[data-theme="dark"] .lib-status[data-kind="error"] { color: var(--bad); }
+[data-theme="dark"] .cursor-note[data-gap="true"] { color: var(--bad); }
+[data-theme="dark"] .canvas-empty-error { color: #f0c9c2; }
+
+/* Keep the video stage and canvases dark end-to-end. */
+[data-theme="dark"] .video-wrap,
+[data-theme="dark"] .video-el,
+[data-theme="dark"] .video-wrap .canvas-empty { background: #05080a; }

@@ -1528,7 +1528,7 @@ function applyEditionCopy() {
   const foot = $('pageFoot');
   if (foot) {
     foot.textContent = isStaticSite
-      ? 'Browser edition of the local explorer · training datasets only. Videos are compressed previews preserving frame timing; original data and full-resolution media remain local. No model is trained or applied here.'
+      ? 'Browser edition · published training samples and compressed video previews. Original databases and full-resolution media remain local. No model is trained or applied here.'
       : 'Local-only explorer. Training datasets only. No model is trained or applied here.';
   }
   document.title = isStaticSite

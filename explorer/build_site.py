@@ -3,8 +3,7 @@
 
 Turns the local read-only explorer API into a self-contained GitHub Pages
 build.  It reuses ``explorer/server.py`` *read-only* (``build_catalog`` and
-``build_event``) and never touches the original databases or the repository's
-tracked files.
+``build_event``) and never modifies the original databases or application source files.
 
 What it produces (default ``<repo>/docs``)::
 
@@ -301,7 +300,7 @@ def resolve_ffmpeg(explicit=None) -> str:
 
 def build_ffmpeg_command(ffmpeg: str, source: Path, tmp_output: Path) -> list:
     """Web-friendly H.264/AAC encode.  No trimming, no forced frame rate."""
-    return [
+    command = [
         str(ffmpeg),
         "-nostdin",
         "-y",
@@ -329,6 +328,11 @@ def build_ffmpeg_command(ffmpeg: str, source: Path, tmp_output: Path) -> list:
         "-map_chapters", "-1",
         str(tmp_output),
     ]
+    if source.suffix.lower() == ".webm":
+        # MediaRecorder WebM is variable-frame-rate. Preserve its millisecond
+        # timestamp grid rather than snapping frames to its nominal 60fps rate.
+        command[-1:-1] = ["-enc_time_base:v", "demux"]
+    return command
 
 
 def run_ffmpeg(cmd: list) -> None:
@@ -417,6 +421,8 @@ def is_reusable(entry, job: VideoJob, profile: str) -> bool:
 def ensure_video(job: VideoJob, ffmpeg: str, profile: str, manifest: dict,
                  runner=run_ffmpeg) -> str:
     """Transcode or reuse one clip.  Returns ``"transcoded"`` or ``"reused"``."""
+    if job.source_path.suffix.lower() == ".webm":
+        profile += ":webm_timebase=demux"
     entries = manifest.setdefault("entries", {})
     entry = entries.get(job.source_rel)
     if is_reusable(entry, job, profile):
@@ -581,6 +587,7 @@ def run(argv=None) -> int:
             "maxFileBytes": MAX_FILE_BYTES,
         },
         "videoProfile": VIDEO_PROFILE,
+        "webmTimestampPolicy": "Retain the demuxer time base for variable-frame-rate app recordings.",
         "previewExplanation": (
             "Static export of the ARC / Fieldnotes training explorer. It carries "
             "the same derived catalog and per-event data as the local server, "

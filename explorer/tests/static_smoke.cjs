@@ -48,6 +48,7 @@ const server = http.createServer((req, res) => {
   const executablePath = [process.env.CHROME_PATH, 'C:/Program Files/Google/Chrome/Application/chrome.exe', 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'].find(p => p && fs.existsSync(p));
   const browser = await pw.chromium.launch({ headless:true, ...(executablePath ? { executablePath } : {}) });
   const page = await browser.newPage({ viewport:{ width:1440, height:1024 }, colorScheme:'light' });
+  page.setDefaultNavigationTimeout(60000);
   page.on('pageerror', e => errors.push(String(e)));
   const waitEvent = text => page.waitForFunction(text => document.querySelector('#storyTitle').textContent === text && document.querySelector('#loadingOverlay').hidden, text);
   const ready = () => page.waitForFunction(() => { const v = document.querySelector('#videoEl'); return v.readyState >= 2 && v.videoWidth > 0 && !v.seeking; });

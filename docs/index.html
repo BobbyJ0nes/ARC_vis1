@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>ARC · Fieldnotes — ball-data explorer</title>
+  <meta name="description" content="A browser or local explorer connecting raw ball-tracking positions, sensor signals and available video. An understanding tool, not a classifier." />
+  <meta name="color-scheme" content="light dark" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./theme.css" />
+  <script src="./site-config.js"></script>
+  <script src="./theme.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to explorer</a>
+
+  <header class="topbar">
+    <div class="topbar-brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="26" height="26" role="img" aria-hidden="true">
+          <circle cx="16" cy="16" r="13" fill="none" stroke="currentColor" stroke-width="1.6" opacity=".45"/>
+          <path d="M3 20 C 10 8, 22 8, 29 20" fill="none" stroke="currentColor" stroke-width="2"/>
+          <circle cx="16" cy="20" r="2.4" fill="currentColor"/>
+        </svg>
+      </span>
+      <span class="brand-name">ARC <span class="brand-slash">/</span> FIELDNOTES</span>
+    </div>
+    <p class="brand-tag" title="Training datasets only">Ball-tracking &amp; sensor explorer</p>
+    <div class="topbar-status" role="status" aria-live="polite">
+      <span id="healthDot" class="dot" data-state="pending" aria-hidden="true"></span>
+      <span id="healthText">Connecting…</span>
+    </div>
+    <button id="themeToggle" class="btn btn-ghost" type="button" aria-label="Toggle dark mode" aria-pressed="false">Dark mode</button>
+    <button id="sidebarToggle" class="btn btn-ghost sidebar-toggle" type="button"
+            aria-expanded="true" aria-controls="sidebar">
+      <span class="sidebar-toggle-label">Library</span>
+    </button>
+  </header>
+
+  <div class="app-shell">
+    <aside id="sidebar" class="sidebar" aria-label="Event library">
+      <div class="sidebar-inner">
+        <section class="lib-block">
+          <h2 class="lib-heading">Dataset</h2>
+          <div id="datasetTabs" class="segmented" role="group" aria-label="Choose dataset"></div>
+        </section>
+
+        <section class="lib-block">
+          <label class="lib-heading" for="searchInput">Find an event</label>
+          <div class="search-wrap">
+            <input id="searchInput" class="text-input" type="search" inputmode="search"
+                   autocomplete="off" placeholder="Number, label or note…"
+                   aria-label="Search events by number, label or note" />
+          </div>
+        </section>
+
+        <section class="lib-block">
+          <h2 class="lib-heading" id="filterHeading">Filter</h2>
+          <div id="filterPills" class="pill-row" role="group" aria-labelledby="filterHeading"></div>
+          <p id="filterNote" class="microcopy"></p>
+          <label class="library-video-toggle" for="withVideoOnly"><input id="withVideoOnly" type="checkbox" /> With video only</label>
+          <p id="videoCoverage" class="microcopy"></p>
+        </section>
+
+        <section class="lib-block" id="featuredBlock">
+          <h2 class="lib-heading">Featured examples</h2>
+          <div id="featured" class="featured-row"></div>
+          <p class="microcopy">Illustrative events for learning the interface — never model results.</p>
+        </section>
+
+        <section class="lib-block lib-list-block">
+          <div class="lib-list-head">
+            <h2 class="lib-heading">Events</h2>
+            <span id="eventCount" class="count-badge">—</span>
+          </div>
+          <div id="libraryStatus" class="lib-status" role="status" aria-live="polite"></div>
+          <ul id="eventList" class="event-list" role="list" aria-label="Events"></ul>
+        </section>
+      </div>
+    </aside>
+
+    <main id="main" class="main" tabindex="-1">
+      <div id="globalBanner" class="global-banner" role="alert" hidden></div>
+
+      <section class="story" aria-labelledby="storyTitle">
+        <div class="story-head">
+          <div class="story-titles">
+            <p id="storyBadge" class="eyebrow">No event loaded</p>
+            <h1 id="storyTitle" class="story-title">Choose an event from the library</h1>
+            <p id="storySubtitle" class="story-subtitle">
+              Pick a dataset and an event to inspect raw tracking, signals and video together.
+            </p>
+          </div>
+          <div id="provenanceChips" class="chip-stack" aria-label="Event provenance"></div>
+        </div>
+        <dl id="storyMeta" class="story-meta" aria-label="Event summary"></dl>
+      </section>
+
+      <div id="loadingOverlay" class="state-overlay" role="status" aria-live="polite" hidden>
+        <span class="spinner" aria-hidden="true"></span>
+        <span id="loadingText">Loading event…</span>
+      </div>
+
+      <section class="stage" aria-label="Movement and video">
+        <div class="panel trajectory-panel">
+          <div class="panel-head">
+            <h2 class="panel-title">Movement</h2>
+            <div class="view-tools">
+              <div id="trajectoryTabs" class="segmented segmented-sm" role="group" aria-label="Trajectory view"></div>
+              <button id="resetView" class="btn btn-ghost" type="button" title="Reset perspective camera (double-click the view)" hidden>Reset view</button>
+            </div>
+          </div>
+          <div class="canvas-wrap trajectory-wrap">
+            <canvas id="trajectoryCanvas" tabindex="0" aria-label="Ball trajectory stage. Positions are recorded samples, not interpolated." aria-describedby="trajectoryHint" role="img"></canvas>
+            <div id="trajectoryEmpty" class="canvas-empty" hidden></div>
+          </div>
+          <div class="panel-foot">
+            <p id="trajectoryLegend" class="legend"></p>
+            <p class="microcopy" id="trajectoryHint">Click a visible sample to jump the shared cursor.</p>
+          </div>
+        </div>
+
+        <div class="panel video-panel">
+          <div class="panel-head">
+            <h2 class="panel-title">Video</h2>
+            <div class="video-picker">
+              <label class="sr-only" for="videoSelect">Camera</label>
+              <select id="videoSelect" class="select-input" aria-label="Choose camera"></select>
+            </div>
+          </div>
+          <div class="canvas-wrap video-wrap">
+            <video id="videoEl" class="video-el" playsinline preload="auto" aria-label="Event video"></video>
+            <div id="videoEmpty" class="canvas-empty" hidden>
+              <p id="videoEmptyMessage"></p>
+              <button id="nextVideoEvent" class="btn btn-accent" type="button">Open an event with video</button>
+            </div>
+            <div id="videoLoading" class="canvas-empty video-loading" role="status" hidden><span class="spinner" aria-hidden="true"></span><span id="videoLoadingText">Loading camera frame…</span></div>
+            <div id="videoOutside" class="canvas-empty" hidden>No video frame at this sensor time.</div>
+            <div id="videoError" class="canvas-empty canvas-empty-error" hidden>
+              <p id="videoErrorText">This clip could not be played here.</p>
+              <a id="videoErrorLink" class="btn btn-ghost" href="#" target="_blank" rel="noopener">Open original file</a>
+            </div>
+          </div>
+          <div class="video-controls">
+            <div id="videoActions" class="video-actions" hidden>
+              <button id="videoPlayPause" class="btn btn-accent" type="button">Play video</button>
+              <button id="videoRetry" class="btn btn-ghost" type="button">Reload clip</button>
+              <a id="videoOpen" class="btn btn-ghost" href="#" target="_blank" rel="noopener">Open video ↗</a>
+            </div>
+            <p id="videoAvailability" class="video-availability microcopy"></p>
+            <div class="video-sync-row">
+              <span id="videoSyncBadge" class="sync-badge" data-sync="none">No video</span>
+              <label class="switch" for="videoFollow">
+                <input id="videoFollow" type="checkbox" />
+                <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
+                <span class="switch-label">Follow cursor</span>
+              </label>
+            </div>
+            <div class="video-align-row" id="videoAlignRow" hidden>
+              <button id="videoAlign" class="btn btn-accent" type="button"
+                      title="Set the video offset so the current frame matches the sensor cursor">
+                Align frame to cursor
+              </button>
+              <label class="offset-field" for="videoOffset">
+                <span>Offset</span>
+                <input id="videoOffset" class="num-input" type="number" step="0.01" inputmode="decimal" aria-label="Video offset in seconds" />
+                <span class="unit">s</span>
+              </label>
+            </div>
+            <p id="videoMeta" class="microcopy"></p>
+            <p id="previewNotice" class="microcopy" hidden></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="transport" aria-label="Playback transport">
+        <div class="transport-top">
+          <div class="transport-time" aria-live="off">
+            <span id="timeReadout" class="time-readout">+0.000 s</span>
+            <span id="timeRef" class="time-ref">relative to reference</span>
+          </div>
+          <div class="transport-buttons">
+            <button id="prevSample" class="btn btn-icon" type="button" aria-label="Previous recorded sample" title="Previous sample (←)">◀|</button>
+            <button id="playPause" class="btn btn-play" type="button" aria-label="Play" title="Play / pause (Space)">
+              <span id="playIcon" aria-hidden="true">▶</span><span id="playLabel" class="sr-only">Play</span>
+            </button>
+            <button id="nextSample" class="btn btn-icon" type="button" aria-label="Next recorded sample" title="Next sample (→)">|▶</button>
+            <label class="sr-only" for="rateSelect">Playback speed</label>
+            <select id="rateSelect" class="select-input select-compact" aria-label="Playback speed">
+              <option value="0.25">0.25×</option>
+              <option value="0.5">0.5×</option>
+              <option value="1" selected>1×</option>
+            </select>
+            <button id="windowToggle" class="btn btn-toggle" type="button" aria-pressed="false"
+                    title="Toggle focus window and full recorded window">Focus window</button>
+          </div>
+        </div>
+        <div class="scrubber-wrap">
+          <label class="sr-only" for="scrubber">Timeline cursor</label>
+          <input id="scrubber" class="scrubber" type="range" min="0" max="1" step="0.001" value="0" />
+          <div id="markerRail" class="marker-rail" aria-label="Event markers"></div>
+          <div id="scrubberLabels" class="scrubber-labels"><span>start</span><span>end</span></div>
+        </div>
+        <p id="cursorNote" class="cursor-note"></p>
+      </section>
+
+      <section class="panel signals-panel" aria-label="Sensor signals">
+        <div class="panel-head">
+          <h2 class="panel-title">Signals</h2>
+          <div id="signalsTabs" class="segmented segmented-sm" role="group" aria-label="Signal view"></div>
+        </div>
+        <div class="canvas-wrap signals-wrap">
+          <canvas id="signalsCanvas" aria-label="Sensor signal traces. Raw readings are retained even where position is invalid." role="img"></canvas>
+          <div id="signalsEmpty" class="canvas-empty" hidden></div>
+        </div>
+        <div class="panel-foot">
+          <p id="signalsLegend" class="legend"></p>
+          <p class="microcopy">Drag to scrub. Shaded bands mark recorded time gaps over 50&nbsp;ms; rail-flat regions are clipping.</p>
+        </div>
+      </section>
+
+      <section class="panel readouts-panel" aria-label="Numeric readouts">
+        <div class="panel-head">
+          <h2 class="panel-title">Current sample</h2>
+          <p class="panel-note">Values come from one recorded sample — no interpolation.</p>
+        </div>
+        <div id="readoutGrid" class="readout-grid"></div>
+      </section>
+
+      <section class="panel quality-panel" aria-label="Data quality">
+        <div class="panel-head">
+          <h2 class="panel-title">Data quality</h2>
+        </div>
+        <div id="qualityStrip" class="quality-strip"></div>
+        <ul id="qualityWarnings" class="warning-list"></ul>
+      </section>
+
+      <section class="panel context-panel" aria-labelledby="contextTitle">
+        <div class="panel-head">
+          <h2 id="contextTitle" class="panel-title">Understanding this event</h2>
+          <button id="contextToggle" class="btn btn-ghost" type="button" aria-expanded="true" aria-controls="contextBody">Hide</button>
+        </div>
+        <div id="contextBody" class="context-body">
+          <div class="context-grid">
+            <article class="context-card">
+              <h3>What this event asks</h3>
+              <p id="contextQuestion"></p>
+            </article>
+            <article class="context-card">
+              <h3>Where the labels come from</h3>
+              <p id="contextProvenance"></p>
+            </article>
+            <article class="context-card">
+              <h3>Reading the geometry</h3>
+              <p id="contextGeometry"></p>
+            </article>
+            <article class="context-card">
+              <h3>Saturation &amp; clipping</h3>
+              <p>Each accelerometer axis rails at about −2.0 and +1.992 raw units. At a rail, the sensor cannot tell how much larger the input was. This is an acceleration measurement, not an impact-force measurement. Signals remain available when position is invalid.</p>
+            </article>
+            <article class="context-card">
+              <h3>Time gaps &amp; ties</h3>
+              <p>Sampling is roughly every 5&nbsp;ms, but gaps and repeated timestamps occur. Gaps over 50&nbsp;ms are shaded and never bridged. Values are from the nearest actual sample; inside gaps, no current observation is shown. Step controls visit every row, including tied timestamps.</p>
+            </article>
+            <article class="context-card">
+              <h3>Ground truth is weak</h3>
+              <p>Catches labels are spoken calls heard on a phone; LBW labels are absent here and session type is context only. Coach notes are unverified. Nothing on this page infers a final decision.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <footer class="page-foot">
+        <p id="pageFoot">Training datasets only. No model is trained or applied here.</p>
+      </footer>
+    </main>
+  </div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

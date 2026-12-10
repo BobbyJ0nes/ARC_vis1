@@ -98,7 +98,7 @@ This exercises **32 browser checks** including playback, manual sync, inconsiste
 
 The follow-up suite `node explorer/tests/refinements_smoke.cjs` checks decoded, non-black video frames, actual playback, all three catch cameras, the delivery 6 iPhone 17 clip, video discovery, camera movement without timeline changes, reset, dark-mode persistence and mobile layout.
 
-Both source SQLite files were verified byte-for-byte against the original archive; the reference SHA-256 hashes are recorded in `agent-runs/source_checksums.json`.
+The API/exporter opens SQLite read-only, and tests compare source-file fingerprints before and after export. Training-table values were also checked against the original archive. Initial local SHA-256 references are kept in the untracked `agent-runs/source_checksums.json`.
 
 ## Implementation attribution
 
