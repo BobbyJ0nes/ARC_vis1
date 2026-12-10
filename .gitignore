@@ -1,0 +1,24 @@
+# Publish only application source and the deliberately built browser site.
+/*
+!/.gitignore
+!/.gitattributes
+!/README.md
+!/explorer/
+!/docs/
+
+# Local agent sessions, diagnostics, screenshots and build caches stay private.
+/explorer/agent-runs/
+/explorer/test-results/
+**/__pycache__/
+*.pyc
+*.pyo
+
+# Never commit raw datasets, archives, presentations or credentials.
+*.sqlite
+*.sqlite-*
+*.zip
+*.pdf
+.env
+.env.*
+*.pem
+*.key
