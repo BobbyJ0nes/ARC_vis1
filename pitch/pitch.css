@@ -1,0 +1,88 @@
+/* written by Claude (Fable 5.2) in session with Bobby, 11.12.26. not Bobby's code.
+
+   pitch.css ~ one stage and a strip. the quiet skin again (y3/ml/steer/viz/quiet.css): near-black green ground,
+   hairlines, lowercase, small boxed stamps. the samples are the brightest thing on the page; words sit in the
+   corners and stay out of the way. inks are bench's, checked there for colour-blind separation on this ground.
+   type: Bahnschrift for labels, Cascadia Mono for numbers (both ship with windows, no network). */
+
+:root {
+  --page: #080c0a; --surface: #0b100d; --panel: #0e1411; --hair: #1e2a23; --hair2: #2b3a31;
+  --text: #e6ece8; --text2: #a3b3a9; --faint: #6f8077; --accent: #3fbf6a;
+  --pad: #338ced; --bat: #e76624;
+  --font-d: 'Bahnschrift', 'Segoe UI', system-ui, sans-serif;
+  --font-m: 'Cascadia Mono', 'Cascadia Code', Consolas, ui-monospace, monospace;
+  color-scheme: dark;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { height: 100%; }
+body { margin: 0; background: var(--page); color: var(--text2); font-family: var(--font-m); font-size: 12px; line-height: 1.45; overflow: hidden; }
+p, h1, h2, ul { margin: 0; }
+b { font-weight: 400; color: var(--text); }
+button { font: inherit; color: inherit; cursor: pointer; }
+a { color: var(--text2); text-underline-offset: 2px; }
+a:hover { color: var(--text); }
+:focus-visible { outline: 1px solid var(--text); outline-offset: 2px; }
+[hidden] { display: none !important; }
+.dim { color: var(--faint); }
+
+.app { height: 100%; display: grid; grid-template-rows: minmax(0, 1fr) clamp(88px, 13vh, 118px); }
+.stage { position: relative; min-height: 0; overflow: hidden; background: var(--surface); }
+#space { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; touch-action: none; }
+#space:active { cursor: grabbing; }
+.strip { display: block; width: 100%; height: 100%; border-top: 1px solid var(--hair); background: var(--page); cursor: ew-resize; touch-action: none; }
+
+/* top left: what this is, and which delivery */
+.head { position: absolute; left: 16px; top: 11px; pointer-events: none; max-width: 60%; }
+.brand b { font-family: var(--font-d); font-weight: 700; font-size: 1.05rem; letter-spacing: .14em; color: var(--accent); margin-right: .7rem; }
+.brand span { color: var(--faint); }
+.who { margin-top: .35rem; display: flex; flex-wrap: wrap; align-items: baseline; gap: .7rem; }
+.who b { font-family: var(--font-d); font-size: 1.25rem; letter-spacing: .04em; }
+.chip { border: 1px solid var(--hair2); padding: 0 .45rem; color: var(--text2); }
+#note { color: var(--text); }
+
+/* top right: the lens, what else is on, the controller, the guide */
+.status { position: absolute; right: 14px; top: 11px; display: flex; align-items: center; gap: 1rem; }
+.lens .dim { margin-left: .6rem; }
+.over { color: var(--text); }
+.paused { color: var(--faint); border: 1px solid var(--hair2); padding: 0 .45rem; }
+.rc { display: inline-flex; align-items: center; gap: .45rem; color: var(--faint); }
+.rc i { width: 7px; height: 7px; border-radius: 50%; border: 1px solid var(--faint); }
+.rc[data-state="quiet"] i { border-color: var(--text2); }
+.rc[data-state="live"] { color: var(--text2); }
+.rc[data-state="live"] i { background: var(--accent); border-color: var(--accent); }
+.q { width: 24px; height: 24px; border: 1px solid var(--hair2); background: var(--panel); color: var(--text2); }
+.q:hover, .q[aria-expanded="true"] { color: var(--text); border-color: var(--faint); }
+
+/* bottom left: now, in the data's own units; and the jump that is isolated, if one is */
+.readout { position: absolute; left: 16px; bottom: 12px; right: 250px; pointer-events: none; }
+.now { display: flex; flex-wrap: wrap; align-items: baseline; gap: 1rem; }
+.now b { font-size: 1.5rem; font-family: var(--font-d); min-width: 6.2ch; }
+.felt { color: var(--text); }
+.focus { margin-bottom: .3rem; color: var(--text); }
+.stamp { font-style: normal; font-size: 10px; letter-spacing: .06em; color: var(--faint); border: 1px solid var(--hair2); padding: 0 .3rem; margin-left: .7rem; pointer-events: auto; cursor: help; }
+
+/* bottom right: the accelerometer's own space, small */
+.inset { position: absolute; right: 12px; bottom: 10px; width: clamp(170px, 16vw, 220px); aspect-ratio: 1; pointer-events: none; background: rgba(8, 12, 10, .86); border: 1px solid var(--hair); }
+.inset canvas { width: 100%; height: 100%; display: block; }
+.inset-cap { position: absolute; left: 7px; top: 4px; font-size: 10px; letter-spacing: .06em; color: var(--faint); }
+
+/* the guide: the only words on the page that are not the data's */
+.guide { position: absolute; right: 14px; top: 44px; width: min(600px, calc(100% - 28px)); max-height: calc(100% - 58px); overflow: auto; background: var(--panel); border: 1px solid var(--hair2); padding: 12px 16px 14px; color: var(--text2); }
+.guide-head { display: flex; justify-content: space-between; align-items: baseline; }
+.guide h2 { font-family: var(--font-d); font-weight: 400; font-size: .95rem; letter-spacing: .1em; color: var(--accent); margin: .9rem 0 .35rem; }
+.guide-head h2 { margin-top: 0; }
+.guide ul { list-style: none; padding: 0; }
+.guide li { padding: .12rem 0; }
+.guide table { border-collapse: collapse; width: 100%; }
+.guide th { text-align: left; font-weight: 400; color: var(--faint); padding: 0 .8rem .2rem 0; }
+.guide td { vertical-align: top; padding: .16rem .8rem .16rem 0; border-top: 1px solid var(--hair); }
+.guide td:first-child { color: var(--text); white-space: nowrap; }
+.guide td:nth-child(2) { white-space: nowrap; }
+.guide .foot { margin-top: .8rem; color: var(--faint); }
+.guide code { font: inherit; color: var(--text2); }
+.link { background: none; border: 0; padding: 0; color: var(--faint); text-decoration: underline; text-underline-offset: 2px; }
+.link:hover { color: var(--text); }
+.sw { display: inline-block; width: 8px; height: 8px; margin: 0 .25rem 0 .5rem; }
+.sw.pad { background: var(--pad); } .sw.bat { background: var(--bat); }
+
+@media (max-width: 900px) { .lens .dim { display: none; } .readout { right: 16px; } .inset { display: none; } }

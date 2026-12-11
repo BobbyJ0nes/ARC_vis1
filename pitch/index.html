@@ -1,0 +1,91 @@
+<!-- written by Claude (Fable 5.2) in session with Bobby, 11.12.26. not Bobby's code. working name: rename it. -->
+<!-- pitch ~ one stage: the ball's recorded positions over the pitch in three dimensions, looping, with the
+     accelerometer riding on the path as a lens. made to be held: the DJI RC drives it through ../rc/bridge.mjs,
+     and the mouse and keys do everything the controller does. opens from disk: classic scripts, no server. -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>pitch ~ where the ball went</title>
+<link rel="stylesheet" href="pitch.css">
+</head>
+<body>
+<div class="app">
+  <main class="stage" id="stage">
+    <canvas id="space" aria-label="the ball's recorded positions over the pitch, in three dimensions"></canvas>
+
+    <header class="head">
+      <p class="brand"><b>pitch</b> <span>where did the ball go, and what did it feel there?</span></p>
+      <p class="who"><b id="who"></b><span class="chip" id="session"></span><span id="note"></span><span class="dim" id="speed"></span></p>
+    </header>
+
+    <div class="status">
+      <span class="lens"><b id="lens"></b><span class="dim" id="lens-say"></span></span>
+      <span class="over" id="over" hidden></span>
+      <span class="paused" id="paused" hidden>paused</span>
+      <span class="rc" id="rc" data-state="off"><i></i><span id="rc-say"></span></span>
+      <button class="q" id="guide-open" aria-expanded="false" aria-controls="guide" title="the hands, and what is drawn" aria-label="the hands, and what is drawn">?</button>
+    </div>
+
+    <div class="readout">
+      <p class="focus" id="focus" hidden><span id="focus-say"></span><i class="stamp" title="the speeds and the turn come from straight lines fitted through up to 20 positions before the jump and after it. the dashed arrows are a tenth of a second of each. the positions themselves wobble by about 10 cm.">fitted</i></p>
+      <p class="now"><b id="when"></b><span id="place"></span><span class="felt" id="felt"></span></p>
+    </div>
+
+    <div class="inset" id="inset">
+      <p class="inset-cap">what the ball felt</p>
+      <canvas id="box" aria-label="the accelerometer's readings over the same stretch, in the sensor's own range"></canvas>
+    </div>
+
+    <aside class="guide" id="guide" aria-label="the hands, and what is drawn" hidden>
+      <div class="guide-head"><h2>hands</h2><button class="link" id="guide-close" type="button">close</button></div>
+      <table>
+        <thead><tr><th>controller</th><th>keys, mouse</th><th></th></tr></thead>
+        <tbody>
+          <tr><td>left dial</td><td>← → · drag the strip</td><td>time. the dial runs it: further is faster, let go and it stops</td></tr>
+          <tr><td>right dial</td><td>wheel</td><td>closer, further</td></tr>
+          <tr><td>right stick</td><td>drag</td><td>swing round the point you are looking at, lift over it</td></tr>
+          <tr><td>left stick</td><td>shift-drag</td><td>slide that point over the ground</td></tr>
+          <tr><td>C2, C1</td><td>j, k</td><td>next, previous jump. held (or ↓ ↑): next, previous delivery</td></tr>
+          <tr><td>record</td><td>l</td><td>the lens. held (or b): the small box</td></tr>
+          <tr><td>shutter</td><td>a</td><td>half: all 68 while held. full: keep them, then move them to one point, then off</td></tr>
+          <tr><td>pause</td><td>space</td><td>play, pause. held (or h): the usual view. f: the whole pitch</td></tr>
+          <tr><td>C · N · S</td><td></td><td>how fast the dials and sticks act. C is fine: each touch of the left dial is one sample. N normal. S fast</td></tr>
+        </tbody>
+      </table>
+      <h2>what is drawn</h2>
+      <ul>
+        <li><b>a dot</b> is one recorded position of the ball, 5 ms after the one before. they are the tracker's, and they wobble by about 10 cm.</li>
+        <li><b>a hairline</b> joins neighbours. it never crosses lost samples.</li>
+        <li><b>the white ring</b> is now, and <b>the white tail</b> behind it is the last tenth of a second: a long tail is a fast ball, a knot is a stopped one.</li>
+        <li>the faint dots on the floor are the same positions with the height taken away.</li>
+        <li><b>a number</b> is a jump: the accelerometer's reading leaving the value it was holding. click one and it loops.</li>
+        <li><b>dashed arrows</b> are fitted, not recorded: a tenth of a second of travel before the jump, and after it.</li>
+        <li><b>the small box</b> is what the ball felt over the same stretch. its axes turn with the ball, so they cannot be pointed anywhere on the pitch.</li>
+        <li>the pitch's lines are drawn from the laws' sizes. only “stumps at 0” comes from the data.</li>
+      </ul>
+      <h2>lenses</h2>
+      <ul>
+        <li><b>path</b> positions only.</li>
+        <li><b>spin</b> the tail wears a ring as big as the reading, 1 cm per g. in flight the reading is the ball's spin, so at a contact you watch the rings change size.</li>
+        <li><b>shock</b> a ring as big as the change since the sample before. nothing in flight; it blooms where the ball was struck, and stays there.</li>
+        <li><b>a small square</b> on a sample: the sensor was at its limit there, so the true reading is bigger than its ring.</li>
+      </ul>
+      <h2>all 68</h2>
+      <p>every delivery at the same moment after its own contact: a dot where it is, and a line back to where it was at the contact. <span class="sw pad"></span> pad sessions <span class="sw bat"></span> the batpad session. session type is context, not a label: pad sessions were “mostly onto the pads”, and the batpad session was bowled faster.</p>
+      <p class="foot">time zero is the contact: the first jump within 2.6 m of the stumps, chosen from recorded position alone. the same jump the tracker calls contact in 59 of 64 deliveries; the tracker is not loaded here. Escape lets go of a jump. the controller needs <code>node analysis/rc/bridge.mjs</code> running; <a href="../rc/index.html">check the controller</a>. deeper: <a href="../bench/index.html">bench</a> · <a href="../needle/index.html">needle</a>.</p>
+    </aside>
+  </main>
+  <canvas id="strip" class="strip" aria-label="the same stretch in time: the size of the accelerometer's reading, and its change from sample to sample"></canvas>
+</div>
+
+<script src="../needle/data/raw.js"></script>
+<script src="../needle/js/rows.js"></script>
+<script src="../needle/js/box.js"></script>
+<script src="../bench/js/read.js"></script>
+<script src="../rc/rc.js"></script>
+<script src="js/space.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
