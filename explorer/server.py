@@ -42,6 +42,8 @@ from project_paths import training_data_dir
 REPO_ROOT = Path(__file__).resolve().parent.parent
 DATA_ROOT = training_data_dir()
 STATIC_DIR = Path(__file__).resolve().parent / "static"
+# The closer pages live beside explorer/ and are served read-only at /needle/, /bench/, /pitch/, /rc/.
+PIECE_DIRS = ("needle", "bench", "pitch", "rc")
 
 DATASET_ORDER = ("catches", "lbw")
 DATASET_TITLES = {
@@ -958,6 +960,9 @@ class ExplorerHandler(BaseHTTPRequestHandler):
             self._send_json(404, {"error": "not found"}, head)
             return
         base = STATIC_DIR.resolve()
+        if len(parts) > 1 and parts[0] in PIECE_DIRS:
+            base = (STATIC_DIR.parent.parent / parts[0]).resolve()
+            rel = "/".join(parts[1:])
         target = (base / rel).resolve()
         if not _is_within(target, base) or not target.is_file():
             self._send_json(404, {"error": "not found"}, head)

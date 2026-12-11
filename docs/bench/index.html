@@ -1,0 +1,213 @@
+<!-- written by Claude (Opus 5.5) as a worker for Claude (Fable 5.2), in session with Bobby, 10.12.26 (v2: 11.12.26). not Bobby's code. -->
+<!-- bench ~ the page: a top bar (the three views, a short guide, settings), the list of deliveries on the left and
+     the view on show beside it, as one resizable split. the settings drawer holds everything used now and then.
+     opens from disk: classic scripts, no server, no network. each view builds its own insides in its <section>;
+     main.js shows one at a time. -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>bench ~ what touched the ball</title>
+<link rel="stylesheet" href="bench.css">
+<link rel="stylesheet" href="css/two.css">
+<link rel="stylesheet" href="css/all.css">
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="brand">
+      <h1>bench</h1>
+      <p class="question">what touched the ball, and in what order?</p>
+    </div>
+
+    <nav class="modes" role="tablist" aria-label="views">
+      <button role="tab" data-mode="one" aria-selected="false"><kbd>1</kbd> one delivery</button>
+      <button role="tab" data-mode="two" aria-selected="false"><kbd>2</kbd> side by side</button>
+      <button role="tab" data-mode="all" aria-selected="false"><kbd>3</kbd> all jumps</button>
+    </nav>
+
+    <div class="tools">
+      <nav class="links ways" aria-label="the other pages"><a data-way="overview" href="../index.html">overview</a><a data-way="needle" href="../needle/index.html">needle</a><a data-way="pitch" href="../pitch/index.html">pitch</a></nav>
+      <div class="popper">
+        <button class="btn guide-btn" data-pop="guide" aria-expanded="false" aria-controls="pop-guide" title="a short guide: what to do first, and the keys" aria-label="a short guide">?</button>
+        <div class="pop guide" id="pop-guide" role="dialog" aria-label="a short guide" hidden>
+          <div class="pop-head"><h2>a short guide</h2></div>
+          <p class="start-line" id="start-line"><b>start here:</b> pick a delivery · press j to step through its jumps · tag what you can tell · hold two against each other in view 2 · look across all of them in view 3</p>
+          <h3>hands</h3>
+          <ul class="help-lines">
+            <li>whatever is isolated plays in a loop. with nothing isolated, the delivery's second loops.</li>
+            <li>click a numbered jump or a hold bar on the timeline, a row of the parts table, or a jump's number on the pitch: it loops.</li>
+            <li>drag across the timeline: that stretch loops. double-click it, or press Escape, to let go.</li>
+            <li>the wheel zooms the timeline; "whole recording" zooms right out. drag the box to turn it.</li>
+            <li>drag a divider between windows to resize them; double-click it for the default sizes. double-click a window's title to fill the view with it; Escape puts it back.</li>
+          </ul>
+          <h3>keys</h3>
+          <dl class="keys">
+            <div><dt>space</dt><dd>play / pause</dd></div>
+            <div><dt>left / right</dt><dd>one sample, and pause (shift: ten)</dd></div>
+            <div><dt>up / down</dt><dd>the next or previous delivery in the list</dd></div>
+            <div><dt>j / k</dt><dd>the next or previous jump</dd></div>
+            <div><dt>t</dt><dd>turn the box slowly</dd></div>
+            <div><dt>1 2 3</dt><dd>the three views</dd></div>
+            <div><dt>Escape</dt><dd>close a panel, else put a filled window back, else let go</dd></div>
+          </dl>
+        </div>
+      </div>
+      <button class="btn" id="settings-open" aria-expanded="false" aria-controls="drawer">settings</button>
+    </div>
+  </header>
+
+  <div class="body" id="body">
+    <aside class="side" aria-label="deliveries">
+      <div class="side-head">
+        <h2>deliveries <span class="side-count" id="list-count"></span></h2>
+        <span class="help-slot" id="help-deliveries"></span>
+        <span class="spacer"></span>
+        <div class="popper">
+          <button class="btn" data-pop="filter" id="filter-open" aria-expanded="false" aria-controls="pop-filter">filter</button>
+          <div class="pop filter-pop" id="pop-filter" role="dialog" aria-label="filter the deliveries" hidden>
+            <div class="filters">
+              <div class="frow">
+                <span class="flabel">session</span>
+                <div class="seg" data-key="session">
+                  <button data-value="all">all</button><button data-value="pad">pad</button><button data-value="batpad">batpad</button>
+                </div>
+              </div>
+              <div class="frow">
+                <span class="flabel">tagged</span>
+                <div class="seg" data-key="tagged">
+                  <button data-value="any">any</button><button data-value="yes">yes</button><button data-value="no">no</button>
+                </div>
+                <button class="tog" id="filter-noted" aria-pressed="false">with a coach note</button>
+              </div>
+              <div class="frow" title="only deliveries whose recorded release speed falls in this band. empty means no limit. the two session types were bowled at different speeds (median about 44 mph in the pad sessions, 53 in the batpad session), so a band compares like with like.">
+                <span class="flabel">speed</span>
+                <label class="band">from <input type="number" id="speed-lo" min="0" max="120" step="1" inputmode="decimal" aria-label="slowest speed, mph"></label>
+                <label class="band">to <input type="number" id="speed-hi" min="0" max="120" step="1" inputmode="decimal" aria-label="fastest speed, mph"></label>
+                <span class="band-unit">mph</span>
+              </div>
+            </div>
+            <p class="side-note">pad sessions were mostly onto the pads. session type is context, not a label.</p>
+          </div>
+        </div>
+        <select id="list-sort" aria-label="sort the deliveries by" title="sort the deliveries by">
+          <option value="number" title="delivery number">number</option>
+          <option value="speed" title="release speed, fastest first">speed</option>
+          <option value="gap" title="ms from the end of jump 1 to the start of jump 2, shortest first">gap 1 to 2</option>
+          <option value="jumps" title="jumps in the delivery's second, most first">jumps</option>
+        </select>
+      </div>
+      <div class="chips" id="filter-chips" aria-label="filters in force"></div>
+      <ol class="rows" id="list" aria-label="deliveries on show"></ol>
+      <button class="rail" id="list-unfold" type="button" title="open the list of deliveries" aria-label="open the list of deliveries"><span>›</span><span class="rail-word">deliveries</span></button>
+    </aside>
+
+    <main class="main" id="main">
+      <section class="view" data-mode="one" aria-label="one delivery" hidden></section>
+      <section class="view" data-mode="two" aria-label="side by side" hidden></section>
+      <section class="view" data-mode="all" aria-label="all jumps" hidden></section>
+    </main>
+  </div>
+
+  <aside class="drawer" id="drawer" role="dialog" aria-label="settings" hidden>
+    <div class="drawer-head"><h2>settings</h2><span class="spacer"></span><button class="link" id="drawer-close" type="button">close</button></div>
+
+    <section class="dsec" aria-label="how it reads">
+      <div class="pop-head"><h3>how it reads</h3><i class="stamp">derived</i></div>
+      <p class="pop-lede">the page splits each recording into <b>holds</b> (the reading stays put) and <b>jumps</b> (it moves to a new held value). two numbers decide where, both in the sensor's own steps.</p>
+      <label class="slider">
+        <span class="slider-top"><span>calm</span><output id="calm-out"></output></span>
+        <input type="range" id="calm" min="0.02" max="0.30" step="0.01">
+        <span class="slider-say">a sample-to-sample step under this counts as the reading holding still.</span>
+      </label>
+      <label class="slider">
+        <span class="slider-top"><span>break</span><output id="brk-out"></output></span>
+        <input type="range" id="brk" min="0.10" max="1.00" step="0.01">
+        <span class="slider-say">a run of unsteady steps counts as a jump only if one step in it is at least this big.</span>
+      </label>
+      <p class="warn" id="rule-warn" hidden>break is under calm, so every unsteady run counts as a jump.</p>
+      <dl class="counts">
+        <div><dt>jumps found</dt><dd id="count-jumps">·</dd></div>
+        <div><dt>deliveries with a jump 1</dt><dd id="count-first">·</dd></div>
+      </dl>
+      <p class="pop-foot">jump 1 is the first jump at or after the end of the ball's flight. <button class="link" id="rule-reset">back to 0.10 and 0.30</button></p>
+    </section>
+
+    <section class="dsec" aria-label="other readers">
+      <div class="pop-head"><h3>other readers</h3></div>
+      <p class="pop-lede">marks made by other programs. drawn as their own layers, never mixed into the samples.</p>
+      <label class="layer">
+        <input type="checkbox" id="layer-tracker">
+        <span class="layer-name">tracker marks <i class="stamp">tracker</i></span>
+        <span class="layer-say">the supplied tracker's event marks (bounce, contact and so on): another program's reading, with at most one contact per delivery.</span>
+      </label>
+      <label class="layer">
+        <input type="checkbox" id="layer-sound">
+        <span class="layer-name">clip sound <i class="stamp">clip</i></span>
+        <span class="layer-say">sharp sounds from the side-on phone clips. the clip clocks are unverified, and the clip filed under delivery 36 shows a different ball.</span>
+      </label>
+    </section>
+
+    <section class="dsec" aria-label="your tags">
+      <div class="pop-head"><h3>your tags</h3><i class="stamp">yours</i></div>
+      <p class="pop-lede">what you say touched the ball at a jump. nothing here is filled in for you. tags are kept in this browser; export saves a copy as a file, import reads one back.</p>
+      <p class="tag-count" id="tag-count"></p>
+      <div class="pop-actions">
+        <button class="btn" id="tags-export">export</button>
+        <button class="btn" id="tags-import">import</button>
+        <input type="file" id="tags-file" accept="application/json,.json" hidden>
+      </div>
+      <p class="pop-foot" id="tags-said"></p>
+    </section>
+
+    <section class="dsec" aria-label="view options">
+      <div class="pop-head"><h3>view options</h3></div>
+      <label class="layer">
+        <input type="checkbox" id="opt-two-axes">
+        <span class="layer-name">view two: show each clip's own axes</span>
+        <span class="layer-say">adds A's ax, ay, az and B's ax, ay, az under size and step. each clip as recorded, in its own turn, so these do not compare across deliveries.</span>
+      </label>
+      <label class="field" title="from jump 1 on, the first jump that starts within this many metres of the stumps. it uses the ball's recorded position only (noisy, tens of cm)">
+        <span class="layer-name">view three: how near the stumps counts as "near the batter"</span>
+        <span class="field-in"><input type="number" id="opt-near" min="1.5" max="4" step="0.1" inputmode="decimal" aria-label="near the batter, metres from the stumps"><span class="unit">m</span></span>
+        <span class="layer-say">from jump 1 on, the first jump that starts within this many metres of the stumps. it uses the ball's recorded position only (noisy, tens of cm).</span>
+      </label>
+    </section>
+
+    <section class="dsec" aria-label="layout">
+      <div class="pop-head"><h3>layout</h3></div>
+      <p class="pop-lede">window sizes and a folded list are kept in this browser.</p>
+      <div class="pop-actions"><button class="btn" id="layout-reset">reset the layout</button></div>
+    </section>
+
+    <section class="dsec" aria-label="other pages">
+      <div class="pop-head"><h3>other pages</h3></div>
+      <nav class="links" aria-label="other pages">
+        <a data-way="overview" href="../index.html">overview</a>
+        <a data-way="needle" href="../needle/index.html">needle</a>
+        <a data-way="pitch" href="../pitch/index.html">pitch</a>
+        <a data-way="hands" href="../rc/index.html">the controller</a>
+      </nav>
+    </section>
+  </aside>
+</div>
+
+<script src="../needle/data/raw.js"></script>
+<script src="../needle/js/rows.js"></script>
+<script src="../needle/js/box.js"></script>
+<script src="../needle/js/links.js"></script>
+<script src="data/others.js"></script>
+<script src="js/read.js"></script>
+<script src="js/others.js"></script>
+<script src="js/store.js"></script>
+<script src="js/timeline.js"></script>
+<script src="js/boxview.js"></script>
+<script src="js/place.js"></script>
+<script src="js/list.js"></script>
+<script src="js/view-one.js"></script>
+<script src="js/view-two.js"></script>
+<script src="js/view-all.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

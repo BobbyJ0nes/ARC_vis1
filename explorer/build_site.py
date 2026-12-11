@@ -55,6 +55,10 @@ DEFAULT_CACHE = REPO_ROOT / ".build-cache" / "media-manifest.json"
 
 # Top-level app assets copied verbatim into the published directory.
 STATIC_SUFFIXES = {".html", ".css", ".js", ".svg"}
+# The closer pages. Their source is the top-level folder of the same name; docs/<name>/ is a copy.
+PIECES = ("needle", "bench", "pitch", "rc")
+PIECE_SUFFIXES = {".html", ".css", ".js"}
+PIECE_SKIP_DIRS = {"tests", "shots", "tools", "bin"}
 
 # Public metadata keys allowed to leave the machine.  Call transcripts,
 # session ids, delivery ids, tag identifiers and video columns stay private.
@@ -445,6 +449,46 @@ def ensure_video(job: VideoJob, ffmpeg: str, profile: str, manifest: dict,
 # --------------------------------------------------------------------------
 
 
+def piece_files(piece: str):
+    """The files of one closer page that the browser needs, as (relative path, bytes with LF line ends)."""
+    src = REPO_ROOT / piece
+    for path in sorted(src.rglob("*")):
+        rel = path.relative_to(src)
+        if not path.is_file() or path.suffix.lower() not in PIECE_SUFFIXES:
+            continue
+        if any(part in PIECE_SKIP_DIRS for part in rel.parts[:-1]):
+            continue
+        yield rel, path.read_bytes().replace(b"\r\n", b"\n")
+
+
+def copy_pieces(output: Path, check: bool = False) -> int:
+    """Publish needle, bench, pitch and rc beside the explorer. With check, only compare and count differences."""
+    differ = 0
+    for piece in PIECES:
+        if not (REPO_ROOT / piece).is_dir():
+            continue
+        dest = output / piece
+        wanted = dict(piece_files(piece))
+        have = {p.relative_to(dest) for p in dest.rglob("*") if p.is_file()} if dest.is_dir() else set()
+        for rel in sorted(have - set(wanted)):
+            differ += 1
+            if check:
+                print(f"extra in docs: {piece}/{rel.as_posix()}")
+            else:
+                (dest / rel).unlink()
+        for rel, data in wanted.items():
+            target = dest / rel
+            if target.is_file() and target.read_bytes().replace(b"\r\n", b"\n") == data:
+                continue
+            differ += 1
+            if check:
+                print(f"differs from source: {piece}/{rel.as_posix()}")
+            else:
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_bytes(data)
+    return differ
+
+
 def copy_static(output: Path) -> None:
     output.mkdir(parents=True, exist_ok=True)
     for entry in sorted(STATIC_DIR.iterdir()):
@@ -481,6 +525,16 @@ def _build_parser() -> argparse.ArgumentParser:
         help="fast data/UI-only rebuild using existing exported media",
     )
     parser.add_argument(
+        "--app-only",
+        action="store_true",
+        help="republish the app and the closer pages only; needs no database, leaves data and media alone",
+    )
+    parser.add_argument(
+        "--check",
+        action="store_true",
+        help="with --app-only: change nothing, exit 1 if docs/ differs from the sources",
+    )
+    parser.add_argument(
         "--cache",
         default=str(DEFAULT_CACHE),
         help=f"media cache manifest (default: {DEFAULT_CACHE})",
@@ -494,6 +548,22 @@ def run(argv=None) -> int:
     jobs = max(1, min(int(args.jobs), 4))
 
     output.mkdir(parents=True, exist_ok=True)
+
+    if args.app_only:
+        differ = copy_pieces(output, check=args.check)
+        for entry in sorted(STATIC_DIR.iterdir()):
+            if entry.is_file() and entry.suffix.lower() in STATIC_SUFFIXES and entry.name != "site-config.js":
+                published = output / entry.name
+                if not published.is_file() or published.read_bytes().replace(b"\r\n", b"\n") != entry.read_bytes().replace(b"\r\n", b"\n"):
+                    differ += 1
+                    if args.check:
+                        print(f"differs from source: {entry.name}")
+        if args.check:
+            print("docs/ matches the sources" if not differ else f"{differ} file(s) in docs/ differ from the sources")
+            return 1 if differ else 0
+        copy_static(output)
+        print(f"republished the app and {len(PIECES)} pages into {output} ({differ} file(s) changed)")
+        return 0
 
     catalog = copy.deepcopy(server.build_catalog())
     raw_events: dict = {}
@@ -562,8 +632,9 @@ def run(argv=None) -> int:
                 output / "data" / "event" / dataset / f"{event['id']}.json", event
             )
 
-    # -- static app --------------------------------------------------------
+    # -- static app and the closer pages -------------------------------------
     copy_static(output)
+    copy_pieces(output)
 
     counts = {
         "datasets": len(sanitized),

@@ -1,0 +1,179 @@
+/* written by Claude (Opus 5.5) as a worker for Claude (Fable 5.2), in session with Bobby, 11.12.26 (v2: 11.12.26). not Bobby's code. */
+/* all.css ~ the skin of view three (every jump at once). B.split builds the four windows (the box against the plot
+   on top, the strips against the table below); this file gives them their insides: the box's title, links and
+   readout, the plot's title line and axis-title pickers, the menus, the compact words under the plot, the strips,
+   the table and the tooltip. uses bench.css's tokens and its .panel / .phead / .parts / .playc styles; everything
+   here is scoped under .all (or its own all- names) so it touches no other view. */
+
+.all { height: 100%; }
+.all .panel { position: relative; }
+.all-stage, .all-lower { min-height: 0; min-width: 0; }
+
+/* ---------------------------------------------------------------- the box: one jump looping, almost nothing else */
+.all-prevp { background: var(--surface); }
+.all-pv-head { flex: none; display: flex; flex-direction: column; gap: 3px; padding: 7px 12px 0; min-width: 0; }
+.all-pv-line { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.all-pv-line h2 { font-size: 14px; letter-spacing: .02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; flex: 0 1 auto; }
+.all-pv-line .chip { flex: none; }
+.all-pv-note { color: var(--text2); font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.all-pv-links { display: flex; flex-wrap: wrap; gap: 1px 12px; font-size: 12px; line-height: 1.5; }
+.all-pv-links .link { color: var(--text2); text-decoration-color: var(--hair2); white-space: nowrap; }
+.all-pv-links .link:hover { color: var(--text); text-decoration-color: var(--text2); }
+.all-pv-links .link:disabled { opacity: .4; cursor: default; }
+.all-pv-links .link[aria-pressed="true"] { color: var(--text); text-decoration-color: var(--accent); }
+.all-pv-links a[aria-disabled="true"] { opacity: .4; pointer-events: none; }
+.all-prevp .boxhost { flex: 1 1 auto; min-height: 60px; position: relative; }
+.all-prevp .boxhost canvas { cursor: grab; touch-action: none; }
+.all .stage-hint { bottom: 6px; }
+.all-pv-foot { flex: none; display: flex; flex-wrap: wrap; align-items: flex-end; gap: 6px 10px; padding: 0 12px 10px; min-width: 0; }
+.all-pv-read { display: flex; flex-direction: column; gap: 1px; font-family: var(--font-m); font-variant-numeric: tabular-nums; min-width: 0; }
+.all-pv-read .rd-main { font-size: 12px; white-space: normal; display: flex; flex-wrap: wrap; }
+.all-pv-read .rd-part { white-space: nowrap; }
+.all-pv-read .rd-axes { font-size: 10.5px; gap: 0 8px; flex-wrap: wrap; white-space: normal; }
+.all-pv-read .rd-ax { white-space: nowrap; }
+.all-pv-read .rd-sep { margin: 0 5px; }
+.all-pv-play { margin-left: auto; }
+
+/* ---------------------------------------------------------------- the plot: its title line is its two pickers */
+.all-plotp { background: var(--surface); }
+.all-ptitle { flex: none; display: flex; align-items: center; flex-wrap: wrap; gap: 2px 8px; padding: 6px 10px 1px 12px; min-width: 0; }
+.all-by { color: var(--text2); font-size: 13px; white-space: nowrap; }
+.all-ptitle .all-check { margin-left: 4px; }
+/* a picker reads as a title: plain text with a small chevron, an accent underline on hover and while open */
+.all-pick, .all-axis {
+  position: relative; background: none; border: 0; border-bottom: 1px solid transparent; border-radius: 0;
+  color: var(--text); white-space: nowrap; display: inline-flex; align-items: center; gap: 6px;
+}
+.all-pick { font-size: 14px; font-weight: 600; letter-spacing: .02em; padding: 1px 15px 1px 0; }
+.all-pick .stamp { font-weight: 400; }
+.all-pick::after, .all-axis::after {
+  content: ''; position: absolute; right: 3px; top: 50%; width: 5px; height: 5px;
+  border-right: 1.5px solid var(--text2); border-bottom: 1.5px solid var(--text2); transform: translateY(-75%) rotate(45deg);
+}
+.all-pick:hover, .all-pick[aria-expanded="true"], .all-axis:hover, .all-axis[aria-expanded="true"] { border-bottom-color: var(--accent); }
+.all-pick:hover::after, .all-axis:hover::after { border-color: var(--text); }
+.all-axis { font-size: 12px; padding: 1px 15px 1px 2px; background: var(--surface); flex: none; }
+.all-axis-x { position: absolute; z-index: 2; }
+.all-check { display: inline-flex; align-items: center; gap: 5px; color: var(--text); font-size: 12.5px; white-space: nowrap; cursor: pointer; }
+.all-check input { margin: 0; accent-color: var(--accent); }
+
+/* the row above the plot: the "up" title over its axis on the left, the legend with its counts on the right */
+.all-lrow { flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: 2px 16px; padding: 2px 10px 2px 6px; min-width: 0; }
+.all-legend {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 3px 14px; margin-left: auto;
+  color: var(--text); font-size: 12px; min-width: 0;
+}
+.all-lhead { color: var(--text2); }
+.all-litem { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.all-n { color: var(--text2); font-size: 11.5px; }
+.all-lnote { color: var(--faint); font-size: 11.5px; }
+.all-legend > .stamp { margin-left: 4px; }
+/* legend swatches mirror the dots: a filled circle, an outline for unsure, a fainter fill for untagged */
+.all-sw { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: currentColor; flex: none; }
+.all-sw.faded { opacity: .5; }
+.all-sw.unsure { background: transparent; border: 2px solid currentColor; }
+.all-plothost { flex: 1 1 auto; min-height: 120px; position: relative; }
+.all-plothost canvas { touch-action: none; }
+.all-plothost canvas:focus { outline: none; }
+.all-plothost canvas:focus-visible { outline: 1px solid var(--text2); outline-offset: -1px; }
+
+/* the compact words under the plot: what is drawn, the sentence, the cautions */
+.all-say {
+  flex: none; display: flex; flex-direction: column; gap: 2px; padding: 5px 12px 8px; border-top: 1px solid var(--hair);
+  font-size: 11.5px; line-height: 1.38; max-height: 34%; overflow-y: auto; color: var(--text2);
+}
+.all-count { color: var(--text2); }
+.all-miss { color: var(--text); }
+.all-empty { color: var(--text); border-left: 2px solid var(--text2); padding-left: 7px; }
+.all-sentence { color: var(--text); }
+.all-note { color: var(--text2); }
+.all-note .stamp { margin-right: 2px; position: relative; top: -1px; }
+.all-quiet { color: var(--faint); }
+
+/* ---------------------------------------------------------------- the picker menus */
+.all-menu {
+  position: fixed; z-index: 42; min-width: 210px; max-height: calc(100vh - 16px); overflow-y: auto;
+  background: var(--panel); border: 1px solid var(--hair2); border-radius: 6px; padding: 4px 0;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .5); display: flex; flex-direction: column;
+}
+.all-msec { display: flex; flex-direction: column; }
+.all-msec + .all-msec { border-top: 1px solid var(--hair); margin-top: 4px; padding-top: 4px; }
+.all-mhead { color: var(--faint); font-size: 11px; letter-spacing: .03em; padding: 3px 12px 2px; }
+.all-mitem {
+  position: relative; display: flex; align-items: center; gap: 7px; width: 100%; text-align: left; white-space: nowrap;
+  background: none; border: 0; padding: 3px 14px 3px 26px; color: var(--text2); font-size: 12.5px; line-height: 1.45;
+}
+.all-mitem:hover, .all-mitem:focus-visible { background: #16211b; color: var(--text); outline: none; }
+.all-mitem:disabled { opacity: .4; cursor: default; background: none; }
+.all-mitem[aria-checked="true"] { color: var(--text); }
+.all-mitem[aria-checked="true"]::before {
+  content: ''; position: absolute; left: 11px; top: 50%; width: 6px; height: 6px; border-radius: 50%;
+  background: var(--accent); transform: translateY(-50%);
+}
+.all-mitem.check::before {
+  content: ''; position: absolute; left: 9px; top: 50%; width: 9px; height: 9px; border-radius: 2px;
+  border: 1.5px solid var(--text2); background: none; transform: translateY(-50%);
+}
+.all-mitem.check[aria-checked="true"]::before { border-color: var(--accent); background: var(--accent); width: 9px; height: 9px; }
+.all-maside { margin-left: auto; padding-left: 14px; color: var(--faint); font-size: 11px; }
+.all-mitem .stamp { font-size: 9px; }
+
+/* ---------------------------------------------------------------- one measure at a time: the strips */
+.all-stripp { container-type: inline-size; }
+.all-stripp .phead h2 { overflow: hidden; text-overflow: ellipsis; min-width: 0; flex: 0 1 auto; }
+.all-stripp .phead .tog { padding: 2px 8px; font-size: 12px; flex: none; }
+.all-striphost { flex: 1 1 auto; min-height: 0; overflow-y: auto; overflow-x: hidden; }
+.all-striphost canvas { display: block; width: 100%; }
+@container (max-width: 440px) { .all-stripp .phead .stamp { display: none; } }
+
+/* ---------------------------------------------------------------- the table (view one's .parts look) */
+.all-tablep .phead .sub { flex: 0 1 auto; }
+.all-table th { cursor: pointer; user-select: none; }
+.all-table th:hover { color: var(--text); }
+.all-table th.chosen { color: var(--text); }
+.all-table th[aria-sort]::after {
+  content: ''; display: inline-block; margin-left: 4px; vertical-align: middle;
+  border-left: 4px solid transparent; border-right: 4px solid transparent;
+}
+.all-table th[aria-sort="ascending"]::after { border-bottom: 5px solid var(--accent); }
+.all-table th[aria-sort="descending"]::after { border-top: 5px solid var(--accent); }
+.all-table th .stamp { font-size: 9px; }
+.all-table td.chosen { background: #111b15; }
+.all-table th.word, .all-table td.word { text-align: left; }
+.all-table tbody tr { cursor: pointer; }
+.all-table tbody tr:focus { outline: none; }
+.all-table tbody tr:focus-visible td { box-shadow: inset 0 1px 0 var(--text2), inset 0 -1px 0 var(--text2); }
+.all-table tbody tr.lit td { background: #141f19; }
+.all-table tbody tr.sel td { background: #18261e; }
+.all-table tbody tr.sel td:first-child { box-shadow: inset 3px 0 0 var(--accent); }
+.all-table td.tagcell { white-space: nowrap; font-family: var(--font-d); }
+.all-table td.tagcell.nil { text-align: center; }
+.all-table td.tagcell .swatch { margin-right: 2px; }
+
+/* ---------------------------------------------------------------- the tooltip: values lead, labels follow */
+.all-tip {
+  position: fixed; z-index: 40; pointer-events: none; max-width: 330px;
+  background: var(--panel); border: 1px solid var(--hair2); border-radius: 5px; padding: 7px 9px;
+  font-size: 12px; color: var(--text2); display: flex; flex-direction: column; gap: 2px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, .45);
+}
+.all-thead { display: flex; align-items: center; gap: 7px; color: var(--text); font-weight: 600; }
+.all-thead b { font-weight: 600; }
+.all-tkey { display: inline-block; width: 12px; height: 2px; flex: none; }
+.all-tsub { color: var(--text2); }
+.all-trow { display: flex; align-items: baseline; gap: 7px; }
+.all-trow b { font-family: var(--font-m); font-weight: 400; color: var(--text); white-space: nowrap; }
+.all-trow .all-tkey { align-self: center; }
+.all-tline { color: var(--text2); display: flex; align-items: center; gap: 5px; }
+.all-thint { color: var(--faint); font-size: 11px; margin-top: 2px; }
+
+/* ---------------------------------------------------------------- small windows */
+@media (max-height: 760px) {
+  .all-pv-head { padding-top: 5px; }
+  .all-pv-foot { padding-bottom: 8px; }
+  .all-ptitle { padding-top: 4px; }
+  .all-pick { font-size: 13.5px; }
+  .all-lrow { padding-top: 1px; padding-bottom: 1px; }
+  .all-say { padding: 4px 12px 6px; gap: 1px; font-size: 11px; max-height: 30%; }
+  .all-tablep .phead .hint { display: none; }
+}

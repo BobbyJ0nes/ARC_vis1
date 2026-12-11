@@ -454,6 +454,20 @@ function highlightSelection() {
 }
 
 /* ---------------------------------------------------------------- selection */
+/* The closer pages (needle, bench, pitch) read the raw rows of the LBW deliveries only. They sit beside
+   this page in the published site; ?d=<id> opens them on the delivery shown here. */
+function updateCloserLinks(dataset, id) {
+  const box = $('closerLinks');
+  if (!box) return;
+  const on = dataset === 'lbw' && Number.isFinite(Number(id));
+  box.hidden = !on;
+  if (!on) return;
+  for (const [el, name] of [['closerNeedle', 'needle'], ['closerBench', 'bench'], ['closerPitch', 'pitch']]) {
+    const a = $(el);
+    if (a) a.href = `${name}/index.html?d=${id}`;
+  }
+}
+
 function selectEvent(dataset, id) {
   if (state.dataset !== dataset) switchDataset(dataset, { silent: true });
   state.dataset = dataset;
@@ -461,6 +475,7 @@ function selectEvent(dataset, id) {
   updateDatasetTabs();
   highlightSelection();
   try { history.replaceState(null, '', `#${dataset}/${id}`); } catch { /* ignore */ }
+  updateCloserLinks(dataset, id);
   if (window.matchMedia('(max-width: 860px)').matches) {
     document.body.classList.remove('sidebar-open');
     $('sidebarToggle').setAttribute('aria-expanded', 'false');
