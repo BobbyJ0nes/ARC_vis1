@@ -5,13 +5,22 @@
 !/README.md
 !/AGENTS.md
 !/explorer/
+!/needle/
+!/bench/
+!/pitch/
+!/rc/
 !/docs/
 
 # data/, references/, context/, logs/, analysis/, artifacts/, handoff/ and
 # START_HERE.md are intentionally NOT allowlisted: full local handoff only.
+# analysis/ stays the private workshop. a finished piece moves out of it to the top level.
 # Local agent sessions, diagnostics, screenshots and build caches stay private.
 /explorer/agent-runs/
 /explorer/test-results/
+# pictures the checks remake, the controller's running notes, and its third-party CLI
+/*/shots/review/
+/rc/seen.json
+/rc/bin/
 **/__pycache__/
 *.pyc
 *.pyo

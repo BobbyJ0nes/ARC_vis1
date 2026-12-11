@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>needle ~ what the ball felt</title>
+<link rel="stylesheet" href="needle.css">
+</head>
+<body>
+<!-- written by Claude (Fable 5.2) in session with Bobby, 10.12.26. not Bobby's code or words.
+     working name: rename it. opens from disk, no server, no network. -->
+<div class="app">
+  <header class="top">
+    <h1>needle <span>/ lbw</span></h1>
+    <p class="lede">what the ball felt, one recorded sample at a time. raw rows only: no tracker marks, no sound, no detector.</p>
+    <p class="made" id="made"></p>
+  </header>
+
+  <section class="frame stage" aria-label="one delivery, inside the sensor's range">
+    <canvas id="box"></canvas>
+    <div class="now">
+      <p class="who" id="who"></p>
+      <p class="note" id="note"></p>
+      <p class="when" id="when"></p>
+      <div class="felt" id="felt"></div>
+    </div>
+    <ul class="key">
+      <li><svg viewBox="0 0 22 12" aria-hidden="true"><line x1="2" y1="10" x2="16" y2="4"/><circle class="solid" cx="16" cy="4" r="1.7"/><circle cx="16" cy="4" r="3.6"/></svg>one recorded sample</li>
+      <li><svg viewBox="0 0 22 12" aria-hidden="true"><circle class="green" cx="5" cy="6" r="1.4"/><circle class="green" cx="15" cy="6" r="4.2"/></svg>more samples landed there</li>
+      <li><svg viewBox="0 0 22 12" aria-hidden="true"><rect x="6.5" y="1.5" width="9" height="9"/><circle class="green" cx="11" cy="6" r="1.8"/></svg>on a wall: the true value is beyond</li>
+      <li><svg viewBox="0 0 22 12" aria-hidden="true"><circle class="soft" cx="11" cy="6" r="4.5"/></svg>1 g: a ball at rest</li>
+      <li><svg viewBox="0 0 22 12" aria-hidden="true"><line class="dotted" x1="2" y1="6" x2="20" y2="6"/></svg>samples lost</li>
+      <li><svg viewBox="0 0 22 12" aria-hidden="true"><line class="soft" x1="2" y1="8" x2="20" y2="8"/></svg>the needle's shadow</li>
+    </ul>
+  </section>
+
+  <section class="frame time" aria-label="the same samples in time, and where the ball was">
+    <div class="bar">
+      <button class="tog" id="play" aria-pressed="false">play</button>
+      <span class="label">speed</span>
+      <div class="seg" data-key="speed">
+        <button data-value="0.05">1/20</button><button data-value="0.1">1/10</button><button data-value="0.25">1/4</button><button data-value="1">real</button>
+      </div>
+      <span class="label">show</span>
+      <div class="seg" data-key="span">
+        <button data-value="tight">0.2 s</button><button data-value="second">1 s</button><button data-value="all">all</button>
+      </div>
+      <button class="tog" id="turn" aria-pressed="false">turn</button>
+      <span class="spacer"></span>
+      <span class="aside">← → sample · ↑ ↓ delivery · space play · drag to turn · scroll to go closer</span>
+    </div>
+    <canvas id="strip"></canvas>
+    <canvas id="pitch"></canvas>
+    <p class="hint">time zero is <b>the first jump</b>: where the ball's still flight toward the stumps ends. found from the samples alone. its four numbers are in <code>js/rows.js</code>.</p>
+  </section>
+
+  <aside class="frame wall" aria-label="all deliveries">
+    <div class="bar"><span class="label">all 68 on one clock</span><span class="spacer"></span><i class="stamp">session type as recorded</i></div>
+    <canvas id="wall"></canvas>
+    <p class="hint">each box is one delivery's own second, on the same clock. click one. session type is context, not a label of what touched the ball. a white dot marks a coach note.</p>
+  </aside>
+</div>
+<script src="data/raw.js"></script>
+<script src="js/rows.js"></script>
+<script src="js/box.js"></script>
+<script src="js/strip.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
