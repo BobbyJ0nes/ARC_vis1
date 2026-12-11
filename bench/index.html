@@ -28,6 +28,7 @@
     </nav>
 
     <div class="tools">
+      <nav class="links ways" aria-label="the other pages"><a data-way="overview" href="../index.html">overview</a><a data-way="needle" href="../needle/index.html">needle</a><a data-way="pitch" href="../pitch/index.html">pitch</a></nav>
       <div class="popper">
         <button class="btn guide-btn" data-pop="guide" aria-expanded="false" aria-controls="pop-guide" title="a short guide: what to do first, and the keys" aria-label="a short guide">?</button>
         <div class="pop guide" id="pop-guide" role="dialog" aria-label="a short guide" hidden>
@@ -183,8 +184,10 @@
     <section class="dsec" aria-label="other pages">
       <div class="pop-head"><h3>other pages</h3></div>
       <nav class="links" aria-label="other pages">
-        <a href="../needle/index.html">needle</a>
-        <a href="../weave/index.html">weave</a>
+        <a data-way="overview" href="../index.html">overview</a>
+        <a data-way="needle" href="../needle/index.html">needle</a>
+        <a data-way="pitch" href="../pitch/index.html">pitch</a>
+        <a data-way="hands" href="../rc/index.html">the controller</a>
       </nav>
     </section>
   </aside>
@@ -193,6 +196,7 @@
 <script src="../needle/data/raw.js"></script>
 <script src="../needle/js/rows.js"></script>
 <script src="../needle/js/box.js"></script>
+<script src="../needle/js/links.js"></script>
 <script src="data/others.js"></script>
 <script src="js/read.js"></script>
 <script src="js/others.js"></script>

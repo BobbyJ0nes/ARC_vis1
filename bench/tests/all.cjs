@@ -3,9 +3,9 @@
 // (PASS / FAIL / NOTE). it uses the real controls where it can (the title-line and axis-title menus, the settings
 // drawer, the list's filter, the dividers), asks B.allView for point and strip positions, recounts the key numbers
 // on its own from the readings, and leaves no tags behind (it sets none).
-// run: node analysis/bench/tests/all.cjs [--shots <folder>]   (with --shots it also saves the four review pictures)
+// run: node bench/tests/all.cjs [--shots <folder>]   (with --shots it also saves the four review pictures)
 const path = require('path');
-const { chromium } = require('C:/CCL_BBY/Cloud_city_VAULT/BASAIRA/01-Projects/JS_funds/node_modules/playwright-core');
+const { chromium } = require(process.env.PLAYWRIGHT_CORE || 'playwright-core');   // PLAYWRIGHT_CORE: a copy of playwright-core elsewhere
 const url = 'file:///' + path.resolve(__dirname, '..', 'index.html').replace(/\\/g, '/');
 const shotsAt = process.argv.indexOf('--shots');
 const shots = shotsAt > 0 ? process.argv[shotsAt + 1] : null;

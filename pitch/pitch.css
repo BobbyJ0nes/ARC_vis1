@@ -20,6 +20,11 @@ p, h1, h2, ul { margin: 0; }
 b { font-weight: 400; color: var(--text); }
 button { font: inherit; color: inherit; cursor: pointer; }
 a { color: var(--text2); text-underline-offset: 2px; }
+/* the way to the other pages (../needle/js/links.js carries the delivery along) */
+.ways { display: flex; gap: .8rem; font-size: 11px; white-space: nowrap; }
+.ways a { color: var(--faint); text-decoration-color: var(--hair2); }
+.ways a:hover { color: var(--text); }
+@media (max-width: 1000px) { .status .ways { display: none; } }
 a:hover { color: var(--text); }
 :focus-visible { outline: 1px solid var(--text); outline-offset: 2px; }
 [hidden] { display: none !important; }

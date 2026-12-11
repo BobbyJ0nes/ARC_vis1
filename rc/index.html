@@ -40,9 +40,9 @@
 </style>
 </head>
 <body>
-<h1>hands</h1> <span>the controller, live. <a href="../pitch/index.html">pitch</a> is the page it drives.</span>
+<h1>hands</h1> <span>the controller, live. <a data-way="pitch" href="../pitch/index.html">pitch</a> is the page it drives. also: <a data-way="overview" href="../index.html">overview</a> · <a data-way="needle" href="../needle/index.html">needle</a> · <a data-way="bench" href="../bench/index.html">bench</a>.</span>
 <div class="line" id="line"><span><i class="dot"></i><b id="say">looking for the bridge</b></span><span id="hz"></span><span id="battery"></span><span id="frames"></span></div>
-<p id="help">start the bridge in a terminal, from the project folder: <code>node analysis/rc/bridge.mjs</code>. the controller must be awake and on the same wifi as this laptop, with the aircraft off.</p>
+<p id="help">start the bridge in a terminal, from the project folder: <code>node rc/bridge.mjs</code>. the controller must be awake and on the same wifi as this laptop, with the aircraft off.</p>
 
 <div class="grid">
   <div class="pad"><div class="sq"><i class="knob" id="ls"></i></div><div class="cap"><span>left stick</span><b id="ls-n"></b></div><div class="cap"><span>seen</span><span id="ls-s"></span></div></div>
@@ -60,7 +60,7 @@
 </div>
 
 <h2>what to try, once</h2>
-<p>push each stick to its four edges, turn each dial both ways and let it go, press every button, and move the switch through C, N and S. the numbers under “seen” then say how far each control really travels and which way it counts, and whether a dial springs back to 0. the bridge keeps the same notes in <code>analysis/rc/seen.json</code>.</p>
+<p>push each stick to its four edges, turn each dial both ways and let it go, press every button, and move the switch through C, N and S. the numbers under “seen” then say how far each control really travels and which way it counts, and whether a dial springs back to 0. the bridge keeps the same notes in <code>rc/seen.json</code>.</p>
 
 <h2>what each does in pitch</h2>
 <table>
@@ -75,8 +75,9 @@
   <tr><td>pause</td><td>play, pause. held: the usual view</td></tr>
   <tr><td>C · N · S</td><td>how fast the dials and sticks act. C is fine: each touch of the left dial is one sample. N normal. S fast</td></tr>
 </table>
-<p>a control that reads backwards is one line: <code>RC.sign</code> in <code>analysis/rc/rc.js</code>.</p>
+<p>a control that reads backwards is one line: <code>RC.sign</code> in <code>rc/rc.js</code>.</p>
 
+<script src="../needle/js/links.js"></script>
 <script src="rc.js"></script>
 <script>
 (function () {

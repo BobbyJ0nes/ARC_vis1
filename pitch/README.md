@@ -9,7 +9,7 @@ one stage: the recorded positions over the pitch in three dimensions, looping. m
 ## open
 
 double-click `index.html`. no server, no network.
-for the controller, start `node analysis/rc/bridge.mjs` first (see `../rc/README.md`).
+for the controller, start `node rc/bridge.mjs` first (see `../rc/README.md`).
 mouse and keys do everything the controller does.
 
 ## why
@@ -78,10 +78,10 @@ every delivery at the same moment after its own contact: a dot where it is, a li
 ## check
 
 ```sh
-node analysis/pitch/tests/check.cjs
+node pitch/tests/check.cjs
 ```
 
-31 checks: the clock, the keys, the camera, the controller fed by hand, then a recorded stream through the real bridge.
+34 checks: the clock, the keys, the camera, the controller fed by hand, then a recorded stream through the real bridge.
 
 ## placeholders
 

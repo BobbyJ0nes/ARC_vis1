@@ -25,6 +25,7 @@
       <span class="over" id="over" hidden></span>
       <span class="paused" id="paused" hidden>paused</span>
       <span class="rc" id="rc" data-state="off"><i></i><span id="rc-say"></span></span>
+      <nav class="ways" aria-label="the other pages"><a data-way="overview" href="../index.html">overview</a><a data-way="needle" href="../needle/index.html">needle</a><a data-way="bench" href="../bench/index.html">bench</a></nav>
       <button class="q" id="guide-open" aria-expanded="false" aria-controls="guide" title="the hands, and what is drawn" aria-label="the hands, and what is drawn">?</button>
     </div>
 
@@ -74,7 +75,7 @@
       </ul>
       <h2>all 68</h2>
       <p>every delivery at the same moment after its own contact: a dot where it is, and a line back to where it was at the contact. <span class="sw pad"></span> pad sessions <span class="sw bat"></span> the batpad session. session type is context, not a label: pad sessions were “mostly onto the pads”, and the batpad session was bowled faster.</p>
-      <p class="foot">time zero is the contact: the first jump within 2.6 m of the stumps, chosen from recorded position alone. the same jump the tracker calls contact in 59 of 64 deliveries; the tracker is not loaded here. Escape lets go of a jump. the controller needs <code>node analysis/rc/bridge.mjs</code> running; <a href="../rc/index.html">check the controller</a>. deeper: <a href="../bench/index.html">bench</a> · <a href="../needle/index.html">needle</a>.</p>
+      <p class="foot">time zero is the contact: the first jump within 2.6 m of the stumps, chosen from recorded position alone. the same jump the tracker calls contact in 59 of 64 deliveries; the tracker is not loaded here. Escape lets go of a jump. the controller needs <code>node rc/bridge.mjs</code> running; <a data-way="hands" href="../rc/index.html">check the controller</a>. the same ball elsewhere: <a data-way="bench" href="../bench/index.html">bench</a> · <a data-way="needle" href="../needle/index.html">needle</a> · <a data-way="overview" href="../index.html">overview</a>.</p>
     </aside>
   </main>
   <canvas id="strip" class="strip" aria-label="the same stretch in time: the size of the accelerometer's reading, and its change from sample to sample"></canvas>
@@ -83,6 +84,7 @@
 <script src="../needle/data/raw.js"></script>
 <script src="../needle/js/rows.js"></script>
 <script src="../needle/js/box.js"></script>
+<script src="../needle/js/links.js"></script>
 <script src="../bench/js/read.js"></script>
 <script src="../rc/rc.js"></script>
 <script src="js/space.js"></script>

@@ -3,9 +3,9 @@
 // it loads the page by file:// URL, uses the view's own controls (the title menus, the swap button, the switch, the
 // timeline's markers, wheel and double-click, the dividers, keys), reads the numbers back from the page and from
 // d.read, and leaves no tags behind.
-// run: node analysis/bench/tests/two.cjs [--shots <folder>]   (with --shots it also saves the four review pictures)
+// run: node bench/tests/two.cjs [--shots <folder>]   (with --shots it also saves the four review pictures)
 const path = require('path');
-const { chromium } = require('C:/CCL_BBY/Cloud_city_VAULT/BASAIRA/01-Projects/JS_funds/node_modules/playwright-core');
+const { chromium } = require(process.env.PLAYWRIGHT_CORE || 'playwright-core');   // PLAYWRIGHT_CORE: a copy of playwright-core elsewhere
 const url = 'file:///' + path.resolve(__dirname, '..', 'index.html').replace(/\\/g, '/');
 const shotsAt = process.argv.indexOf('--shots');
 const shots = shotsAt > 0 ? process.argv[shotsAt + 1] : null;

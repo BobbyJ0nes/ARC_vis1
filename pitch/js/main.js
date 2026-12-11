@@ -78,6 +78,7 @@
     S.di = (di % list.length + list.length) % list.length;
     const d = sel();
     S.stop = -1; setLoop(d.home.s0, d.home.s1);
+    if (window.LINKS) window.LINKS.show(d.id);          // the address and the links to the other pages follow
     title(); sayFocus(); dirty = true;
   }
   /* isolate one of the delivery's jumps: it loops, and the camera's look-at point glides to where it happened */
@@ -261,7 +262,7 @@
     $('rc-say').textContent = r.live ? 'controller · ' + (r.mode ? r.mode[0].toUpperCase() : '·') + (r.hz ? ' · ' + r.hz.toFixed(0) + ' Hz' : '') + (r.battery != null ? ' · ' + r.battery + '%' : '')
       : r.bridge ? 'controller quiet' : 'no controller';
     el.title = r.live ? 'the DJI RC is sending frames. C / N / S is its mode switch: how fast the dials and sticks act.'
-      : r.bridge ? 'the bridge is running but the controller is not sending. is it awake, and on this wifi?' : 'no bridge found. start it with: node analysis/rc/bridge.mjs';
+      : r.bridge ? 'the bridge is running but the controller is not sending. is it awake, and on this wifi?' : 'no bridge found. start it with: node rc/bridge.mjs';
   }
 
   /* ---------------------------------------------------------------- drawing */

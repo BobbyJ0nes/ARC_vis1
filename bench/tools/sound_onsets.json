@@ -1,0 +1,1523 @@
+{
+ "made": "2026-12-10",
+ "camera": "iphone15",
+ "what": "sharp sound onsets per side-on clip. review evidence, never a prediction input.",
+ "clock": "t_ms uses the supplied clip_start_t_ms. unverified per clip.",
+ "rule": {
+  "hop_ms": 2,
+  "rise_over_previous_40ms": 4.0,
+  "over_clip_floor": 5.0,
+  "kept_per_clip": 12
+ },
+ "deliveries": {
+  "3": {
+   "clip": "6b1941db70d8aa6ffa274eca_iphone15.mp4",
+   "audio": true,
+   "seconds": 7.44,
+   "clip_start_t_ms": 1796817364651.9065,
+   "onsets": [
+    {
+     "t_s": 1.646,
+     "level": 6.0,
+     "centroid_hz": 3328,
+     "decay_ms": 6,
+     "t_ms": 1796817366297.9
+    },
+    {
+     "t_s": 3.896,
+     "level": 42.7,
+     "centroid_hz": 2273,
+     "decay_ms": 4,
+     "t_ms": 1796817368547.9
+    },
+    {
+     "t_s": 3.906,
+     "level": 5.7,
+     "centroid_hz": 1202,
+     "decay_ms": 108,
+     "t_ms": 1796817368557.9
+    }
+   ]
+  },
+  "4": {
+   "clip": "6b19429a70d8aa6ffa2754a1_iphone15.mp4",
+   "audio": true,
+   "seconds": 7.17,
+   "clip_start_t_ms": 1796817556746.9229,
+   "onsets": [
+    {
+     "t_s": 3.608,
+     "level": 13.0,
+     "centroid_hz": 1530,
+     "decay_ms": 8,
+     "t_ms": 1796817560354.9
+    }
+   ]
+  },
+  "7": {
+   "clip": "6b1942fd70d8aa6ffa275950_iphone15.mp4",
+   "audio": true,
+   "seconds": 102.42,
+   "clip_start_t_ms": 1796817550210.0,
+   "onsets": [
+    {
+     "t_s": 10.144,
+     "level": 10.1,
+     "centroid_hz": 1750,
+     "decay_ms": 8,
+     "t_ms": 1796817560354.0
+    },
+    {
+     "t_s": 27.812,
+     "level": 29.3,
+     "centroid_hz": 2931,
+     "decay_ms": 10,
+     "t_ms": 1796817578022.0
+    },
+    {
+     "t_s": 27.822,
+     "level": 5.8,
+     "centroid_hz": 552,
+     "decay_ms": 104,
+     "t_ms": 1796817578032.0
+    },
+    {
+     "t_s": 41.332,
+     "level": 20.6,
+     "centroid_hz": 2176,
+     "decay_ms": 12,
+     "t_ms": 1796817591542.0
+    },
+    {
+     "t_s": 41.342,
+     "level": 9.5,
+     "centroid_hz": 647,
+     "decay_ms": 4,
+     "t_ms": 1796817591552.0
+    },
+    {
+     "t_s": 54.946,
+     "level": 7.0,
+     "centroid_hz": 2771,
+     "decay_ms": 6,
+     "t_ms": 1796817605156.0
+    },
+    {
+     "t_s": 69.844,
+     "level": 8.5,
+     "centroid_hz": 2008,
+     "decay_ms": 4,
+     "t_ms": 1796817620054.0
+    },
+    {
+     "t_s": 100.814,
+     "level": 49.7,
+     "centroid_hz": 3215,
+     "decay_ms": 4,
+     "t_ms": 1796817651024.0
+    }
+   ]
+  },
+  "8": {
+   "clip": "6b19432270d8aa6ffa275afb_iphone15.mp4",
+   "audio": true,
+   "seconds": 103.58,
+   "clip_start_t_ms": 1796817589029.9211,
+   "onsets": [
+    {
+     "t_s": 2.512,
+     "level": 25.4,
+     "centroid_hz": 2524,
+     "decay_ms": 8,
+     "t_ms": 1796817591541.9
+    },
+    {
+     "t_s": 2.522,
+     "level": 9.8,
+     "centroid_hz": 724,
+     "decay_ms": 4,
+     "t_ms": 1796817591551.9
+    },
+    {
+     "t_s": 16.126,
+     "level": 7.0,
+     "centroid_hz": 2730,
+     "decay_ms": 6,
+     "t_ms": 1796817605155.9
+    },
+    {
+     "t_s": 31.024,
+     "level": 8.3,
+     "centroid_hz": 2012,
+     "decay_ms": 4,
+     "t_ms": 1796817620053.9
+    },
+    {
+     "t_s": 61.994,
+     "level": 50.4,
+     "centroid_hz": 3207,
+     "decay_ms": 4,
+     "t_ms": 1796817651023.9
+    },
+    {
+     "t_s": 62.004,
+     "level": 5.2,
+     "centroid_hz": 1026,
+     "decay_ms": 110,
+     "t_ms": 1796817651033.9
+    },
+    {
+     "t_s": 100.246,
+     "level": 21.4,
+     "centroid_hz": 3945,
+     "decay_ms": 4,
+     "t_ms": 1796817689275.9
+    }
+   ]
+  },
+  "9": {
+   "clip": "6b19433070d8aa6ffa275b6e_iphone15.mp4",
+   "audio": true,
+   "seconds": 86.34,
+   "clip_start_t_ms": 1796817626371.9116,
+   "onsets": [
+    {
+     "t_s": 24.652,
+     "level": 47.7,
+     "centroid_hz": 3013,
+     "decay_ms": 4,
+     "t_ms": 1796817651023.9
+    },
+    {
+     "t_s": 62.904,
+     "level": 19.9,
+     "centroid_hz": 3728,
+     "decay_ms": 4,
+     "t_ms": 1796817689275.9
+    },
+    {
+     "t_s": 66.79,
+     "level": 14.8,
+     "centroid_hz": 3905,
+     "decay_ms": 4,
+     "t_ms": 1796817693161.9
+    },
+    {
+     "t_s": 70.056,
+     "level": 5.1,
+     "centroid_hz": 2196,
+     "decay_ms": 202,
+     "t_ms": 1796817696427.9
+    },
+    {
+     "t_s": 70.184,
+     "level": 13.6,
+     "centroid_hz": 3197,
+     "decay_ms": 6,
+     "t_ms": 1796817696555.9
+    },
+    {
+     "t_s": 83.642,
+     "level": 26.2,
+     "centroid_hz": 1664,
+     "decay_ms": 6,
+     "t_ms": 1796817710013.9
+    }
+   ]
+  },
+  "10": {
+   "clip": "6b19434b70d8aa6ffa275c31_iphone15.mp4",
+   "audio": true,
+   "seconds": 103.69,
+   "clip_start_t_ms": 1796817628952.8726,
+   "onsets": [
+    {
+     "t_s": 20.186,
+     "level": 5.4,
+     "centroid_hz": 3341,
+     "decay_ms": 202,
+     "t_ms": 1796817649138.9
+    },
+    {
+     "t_s": 22.072,
+     "level": 47.4,
+     "centroid_hz": 2096,
+     "decay_ms": 4,
+     "t_ms": 1796817651024.9
+    },
+    {
+     "t_s": 60.324,
+     "level": 21.8,
+     "centroid_hz": 2616,
+     "decay_ms": 2,
+     "t_ms": 1796817689276.9
+    },
+    {
+     "t_s": 64.208,
+     "level": 15.6,
+     "centroid_hz": 4481,
+     "decay_ms": 4,
+     "t_ms": 1796817693160.9
+    },
+    {
+     "t_s": 67.604,
+     "level": 12.6,
+     "centroid_hz": 2835,
+     "decay_ms": 2,
+     "t_ms": 1796817696556.9
+    },
+    {
+     "t_s": 81.06,
+     "level": 27.1,
+     "centroid_hz": 2311,
+     "decay_ms": 6,
+     "t_ms": 1796817710012.9
+    },
+    {
+     "t_s": 98.352,
+     "level": 8.4,
+     "centroid_hz": 3257,
+     "decay_ms": 6,
+     "t_ms": 1796817727304.9
+    }
+   ]
+  },
+  "11": {
+   "clip": "6b19435470d8aa6ffa275c92_iphone15.mp4",
+   "audio": true,
+   "seconds": 7.06,
+   "clip_start_t_ms": 1796817661405.5898,
+   "onsets": []
+  },
+  "12": {
+   "clip": "6b19436770d8aa6ffa275d40_iphone15.mp4",
+   "audio": true,
+   "seconds": 7.15,
+   "clip_start_t_ms": 1796817760952.1562,
+   "onsets": [
+    {
+     "t_s": 3.518,
+     "level": 6.0,
+     "centroid_hz": 2442,
+     "decay_ms": 8,
+     "t_ms": 1796817764470.2
+    }
+   ]
+  },
+  "13": {
+   "clip": "6b19438070d8aa6ffa275ded_iphone15.mp4",
+   "audio": true,
+   "seconds": 70.01,
+   "clip_start_t_ms": 1796817702659.138,
+   "onsets": [
+    {
+     "t_s": 7.354,
+     "level": 30.6,
+     "centroid_hz": 2526,
+     "decay_ms": 6,
+     "t_ms": 1796817710013.1
+    },
+    {
+     "t_s": 24.646,
+     "level": 8.1,
+     "centroid_hz": 3135,
+     "decay_ms": 10,
+     "t_ms": 1796817727305.1
+    },
+    {
+     "t_s": 42.442,
+     "level": 27.0,
+     "centroid_hz": 1688,
+     "decay_ms": 6,
+     "t_ms": 1796817745101.1
+    },
+    {
+     "t_s": 61.81,
+     "level": 5.0,
+     "centroid_hz": 3243,
+     "decay_ms": 10,
+     "t_ms": 1796817764469.1
+    },
+    {
+     "t_s": 66.222,
+     "level": 5.3,
+     "centroid_hz": 4542,
+     "decay_ms": 178,
+     "t_ms": 1796817768881.1
+    }
+   ]
+  },
+  "14": {
+   "clip": "6b19439370d8aa6ffa275e6c_iphone15.mp4",
+   "audio": true,
+   "seconds": 7.04,
+   "clip_start_t_ms": 1796817724178.1606,
+   "onsets": []
+  },
+  "15": {
+   "clip": "6b1943a070d8aa6ffa275f07_iphone15.mp4",
+   "audio": true,
+   "seconds": 7.02,
+   "clip_start_t_ms": 1796817737610.992,
+   "onsets": []
+  },
+  "17": {
+   "clip": "6b1943bf70d8aa6ffa27600c_iphone15.mp4",
+   "audio": true,
+   "seconds": 84.5,
+   "clip_start_t_ms": 1796817768185.8564,
+   "onsets": [
+    {
+     "t_s": 21.78,
+     "level": 11.3,
+     "centroid_hz": 2574,
+     "decay_ms": 4,
+     "t_ms": 1796817789965.9
+    },
+    {
+     "t_s": 39.638,
+     "level": 18.3,
+     "centroid_hz": 1886,
+     "decay_ms": 12,
+     "t_ms": 1796817807823.9
+    },
+    {
+     "t_s": 39.648,
+     "level": 5.5,
+     "centroid_hz": 914,
+     "decay_ms": 80,
+     "t_ms": 1796817807833.9
+    },
+    {
+     "t_s": 53.362,
+     "level": 5.6,
+     "centroid_hz": 1385,
+     "decay_ms": 14,
+     "t_ms": 1796817821547.9
+    },
+    {
+     "t_s": 70.246,
+     "level": 34.5,
+     "centroid_hz": 2733,
+     "decay_ms": 8,
+     "t_ms": 1796817838431.9
+    },
+    {
+     "t_s": 70.256,
+     "level": 5.5,
+     "centroid_hz": 728,
+     "decay_ms": 76,
+     "t_ms": 1796817838441.9
+    },
+    {
+     "t_s": 75.478,
+     "level": 8.8,
+     "centroid_hz": 1913,
+     "decay_ms": 138,
+     "t_ms": 1796817843663.9
+    },
+    {
+     "t_s": 83.848,
+     "level": 13.1,
+     "centroid_hz": 1651,
+     "decay_ms": 6,
+     "t_ms": 1796817852033.9
+    }
+   ]
+  },
+  "19": {
+   "clip": "6b1943db70d8aa6ffa27611c_iphone15.mp4",
+   "audio": true,
+   "seconds": 7.3,
+   "clip_start_t_ms": 1796817796996.855,
+   "onsets": []
+  },
+  "20": {
+   "clip": "6b1943f170d8aa6ffa27619e_iphone15.mp4",
+   "audio": true,
+   "seconds": 7.16,
+   "clip_start_t_ms": 1796817818151.637,
+   "onsets": [
+    {
+     "t_s": 3.396,
+     "level": 6.7,
+     "centroid_hz": 1801,
+     "decay_ms": 14,
+     "t_ms": 1796817821547.6
+    }
+   ]
+  },
+  "21": {
+   "clip": "6b19440170d8aa6ffa276228_iphone15.mp4",
+   "audio": true,
+   "seconds": 7.18,
+   "clip_start_t_ms": 1796817833690.4583,
+   "onsets": [
+    {
+     "t_s": 4.742,
+     "level": 36.7,
+     "centroid_hz": 2825,
+     "decay_ms": 8,
+     "t_ms": 1796817838432.5
+    },
+    {
+     "t_s": 4.752,
+     "level": 5.7,
+     "centroid_hz": 922,
+     "decay_ms": 72,
+     "t_ms": 1796817838442.5
+    }
+   ]
+  },
+  "23": {
+   "clip": "6b19441e70d8aa6ffa27633d_iphone15.mp4",
+   "audio": true,
+   "seconds": 7.1,
+   "clip_start_t_ms": 1796817863177.9702,
+   "onsets": [
+    {
+     "t_s": 5.444,
+     "level": 12.2,
+     "centroid_hz": 1277,
+     "decay_ms": 12,
+     "t_ms": 1796817868622.0
+    }
+   ]
+  },
+  "24": {
+   "clip": "6b19443370d8aa6ffa2763cf_iphone15.mp4",
+   "audio": true,
+   "seconds": 7.16,
+   "clip_start_t_ms": 1796817884454.4438,
+   "onsets": [
+    {
+     "t_s": 1.034,
+     "level": 7.5,
+     "centroid_hz": 1470,
+     "decay_ms": 164,
+     "t_ms": 1796817885488.4
+    },
+    {
+     "t_s": 1.046,
+     "level": 7.8,
+     "centroid_hz": 1462,
+     "decay_ms": 148,
+     "t_ms": 1796817885500.4
+    },
+    {
+     "t_s": 1.754,
+     "level": 5.2,
+     "centroid_hz": 1233,
+     "decay_ms": 106,
+     "t_ms": 1796817886208.4
+    }
+   ]
+  },
+  "25": {
+   "clip": "6b19444070d8aa6ffa276455_iphone15.mp4",
+   "audio": true,
+   "seconds": 7.07,
+   "clip_start_t_ms": 1796817896961.0945,
+   "onsets": [
+    {
+     "t_s": 0.742,
+     "level": 5.4,
+     "centroid_hz": 2210,
+     "decay_ms": 4,
+     "t_ms": 1796817897703.1
+    },
+    {
+     "t_s": 4.932,
+     "level": 11.3,
+     "centroid_hz": 1333,
+     "decay_ms": 8,
+     "t_ms": 1796817901893.1
+    },
+    {
+     "t_s": 5.184,
+     "level": 9.9,
+     "centroid_hz": 2509,
+     "decay_ms": 16,
+     "t_ms": 1796817902145.1
+    }
+   ]
+  },
+  "26": {
+   "clip": "6b19444f70d8aa6ffa2764cf_iphone15.mp4",
+   "audio": true,
+   "seconds": 7.08,
+   "clip_start_t_ms": 1796817912092.7622,
+   "onsets": [
+    {
+     "t_s": 5.724,
+     "level": 17.8,
+     "centroid_hz": 1923,
+     "decay_ms": 4,
+     "t_ms": 1796817917816.8
+    }
+   ]
+  },
+  "27": {
+   "clip": "6b19445a70d8aa6ffa27654b_iphone15.mp4",
+   "audio": true,
+   "seconds": 7.09,
+   "clip_start_t_ms": 1796817923376.1597,
+   "onsets": []
+  },
+  "28": {
+   "clip": "6b19446770d8aa6ffa2765c5_iphone15.mp4",
+   "audio": true,
+   "seconds": 7.19,
+   "clip_start_t_ms": 1796817936682.993,
+   "onsets": []
+  },
+  "29": {
+   "clip": "6b19447570d8aa6ffa27663e_iphone15.mp4",
+   "audio": true,
+   "seconds": 7.83,
+   "clip_start_t_ms": 1796817949276.843,
+   "onsets": []
+  },
+  "30": {
+   "clip": "6b19448470d8aa6ffa2766c2_iphone15.mp4",
+   "audio": true,
+   "seconds": 46.51,
+   "clip_start_t_ms": 1796817966260.893,
+   "onsets": [
+    {
+     "t_s": 1.91,
+     "level": 14.7,
+     "centroid_hz": 3279,
+     "decay_ms": 8,
+     "t_ms": 1796817968170.9
+    },
+    {
+     "t_s": 3.36,
+     "level": 5.8,
+     "centroid_hz": 4063,
+     "decay_ms": 10,
+     "t_ms": 1796817969620.9
+    },
+    {
+     "t_s": 14.492,
+     "level": 7.9,
+     "centroid_hz": 1804,
+     "decay_ms": 10,
+     "t_ms": 1796817980752.9
+    },
+    {
+     "t_s": 29.494,
+     "level": 45.7,
+     "centroid_hz": 1687,
+     "decay_ms": 4,
+     "t_ms": 1796817995754.9
+    }
+   ]
+  },
+  "31": {
+   "clip": "6b19449770d8aa6ffa27676d_iphone15.mp4",
+   "audio": true,
+   "seconds": 7.05,
+   "clip_start_t_ms": 1796817984524.9768,
+   "onsets": []
+  },
+  "32": {
+   "clip": "6b1944a770d8aa6ffa2767e9_iphone15.mp4",
+   "audio": true,
+   "seconds": 7.04,
+   "clip_start_t_ms": 1796817999978.581,
+   "onsets": []
+  },
+  "33": {
+   "clip": "6b1944b970d8aa6ffa27687a_iphone15.mp4",
+   "audio": true,
+   "seconds": 7.02,
+   "clip_start_t_ms": 1796818018877.4822,
+   "onsets": [
+    {
+     "t_s": 1.604,
+     "level": 10.7,
+     "centroid_hz": 2943,
+     "decay_ms": 8,
+     "t_ms": 1796818020481.5
+    }
+   ]
+  },
+  "34": {
+   "clip": "6b1944d070d8aa6ffa27692c_iphone15.mp4",
+   "audio": true,
+   "seconds": 7.11,
+   "clip_start_t_ms": 1796818040777.0496,
+   "onsets": []
+  },
+  "35": {
+   "clip": "6b1944da70d8aa6ffa27699c_iphone15.mp4",
+   "audio": true,
+   "seconds": 7.05,
+   "clip_start_t_ms": 1796818051485.3748,
+   "onsets": []
+  },
+  "36": {
+   "clip": "6b1944e970d8aa6ffa276a17_iphone15.mp4",
+   "audio": true,
+   "seconds": 7.17,
+   "clip_start_t_ms": 1796818066719.7292,
+   "onsets": [
+    {
+     "t_s": 1.674,
+     "level": 11.2,
+     "centroid_hz": 1476,
+     "decay_ms": 10,
+     "t_ms": 1796818068393.7
+    }
+   ]
+  },
+  "37": {
+   "clip": "6b19450670d8aa6ffa276ae6_iphone15.mp4",
+   "audio": true,
+   "seconds": 7.08,
+   "clip_start_t_ms": 1796818095430.0815,
+   "onsets": []
+  },
+  "38": {
+   "clip": "6b19457e70d8aa6ffa276ecf_iphone15.mp4",
+   "audio": true,
+   "seconds": 7.19,
+   "clip_start_t_ms": 1796818295877.085,
+   "onsets": [
+    {
+     "t_s": 3.47,
+     "level": 88.0,
+     "centroid_hz": 4616,
+     "decay_ms": 2,
+     "t_ms": 1796818299347.1
+    },
+    {
+     "t_s": 6.48,
+     "level": 8.9,
+     "centroid_hz": 1663,
+     "decay_ms": 32,
+     "t_ms": 1796818302357.1
+    }
+   ]
+  },
+  "40": {
+   "clip": "6b1945cc70d8aa6ffa277252_iphone15.mp4",
+   "audio": true,
+   "seconds": 7.2,
+   "clip_start_t_ms": 1796818373815.803,
+   "onsets": [
+    {
+     "t_s": 3.232,
+     "level": 16.5,
+     "centroid_hz": 2793,
+     "decay_ms": 6,
+     "t_ms": 1796818377047.8
+    }
+   ]
+  },
+  "41": {
+   "clip": "6b1945de70d8aa6ffa277340_iphone15.mp4",
+   "audio": true,
+   "seconds": 103.61,
+   "clip_start_t_ms": 1796818289318.7034,
+   "onsets": [
+    {
+     "t_s": 10.028,
+     "level": 73.0,
+     "centroid_hz": 4309,
+     "decay_ms": 2,
+     "t_ms": 1796818299346.7
+    },
+    {
+     "t_s": 13.038,
+     "level": 9.6,
+     "centroid_hz": 1663,
+     "decay_ms": 36,
+     "t_ms": 1796818302356.7
+    },
+    {
+     "t_s": 15.02,
+     "level": 6.3,
+     "centroid_hz": 2914,
+     "decay_ms": 2,
+     "t_ms": 1796818304338.7
+    },
+    {
+     "t_s": 36.832,
+     "level": 16.8,
+     "centroid_hz": 5713,
+     "decay_ms": 4,
+     "t_ms": 1796818326150.7
+    },
+    {
+     "t_s": 36.856,
+     "level": 6.3,
+     "centroid_hz": 4100,
+     "decay_ms": 22,
+     "t_ms": 1796818326174.7
+    },
+    {
+     "t_s": 36.934,
+     "level": 39.5,
+     "centroid_hz": 3645,
+     "decay_ms": 2,
+     "t_ms": 1796818326252.7
+    },
+    {
+     "t_s": 36.944,
+     "level": 12.3,
+     "centroid_hz": 5250,
+     "decay_ms": 62,
+     "t_ms": 1796818326262.7
+    },
+    {
+     "t_s": 39.416,
+     "level": 5.5,
+     "centroid_hz": 2848,
+     "decay_ms": 10,
+     "t_ms": 1796818328734.7
+    },
+    {
+     "t_s": 80.65,
+     "level": 7.3,
+     "centroid_hz": 1008,
+     "decay_ms": 6,
+     "t_ms": 1796818369968.7
+    },
+    {
+     "t_s": 87.73,
+     "level": 19.1,
+     "centroid_hz": 1943,
+     "decay_ms": 6,
+     "t_ms": 1796818377048.7
+    }
+   ]
+  },
+  "42": {
+   "clip": "6b1945f170d8aa6ffa277446_iphone15.mp4",
+   "audio": true,
+   "seconds": 7.29,
+   "clip_start_t_ms": 1796818410688.3755,
+   "onsets": [
+    {
+     "t_s": 3.322,
+     "level": 40.6,
+     "centroid_hz": 2090,
+     "decay_ms": 6,
+     "t_ms": 1796818414010.4
+    }
+   ]
+  },
+  "43": {
+   "clip": "6b19460570d8aa6ffa277567_iphone15.mp4",
+   "audio": true,
+   "seconds": 7.0,
+   "clip_start_t_ms": 1796818350336.3035,
+   "onsets": []
+  },
+  "44": {
+   "clip": "6b19461370d8aa6ffa277627_iphone15.mp4",
+   "audio": true,
+   "seconds": 7.17,
+   "clip_start_t_ms": 1796818364223.8567,
+   "onsets": [
+    {
+     "t_s": 5.746,
+     "level": 6.9,
+     "centroid_hz": 1041,
+     "decay_ms": 4,
+     "t_ms": 1796818369969.9
+    }
+   ]
+  },
+  "45": {
+   "clip": "6b19463970d8aa6ffa27781f_iphone15.mp4",
+   "audio": true,
+   "seconds": 7.06,
+   "clip_start_t_ms": 1796818401612.9685,
+   "onsets": []
+  },
+  "46": {
+   "clip": "6b19464b70d8aa6ffa27793e_iphone15.mp4",
+   "audio": true,
+   "seconds": 7.21,
+   "clip_start_t_ms": 1796818501032.238,
+   "onsets": [
+    {
+     "t_s": 3.22,
+     "level": 89.9,
+     "centroid_hz": 4505,
+     "decay_ms": 4,
+     "t_ms": 1796818504252.2
+    },
+    {
+     "t_s": 3.238,
+     "level": 10.0,
+     "centroid_hz": 2291,
+     "decay_ms": 112,
+     "t_ms": 1796818504270.2
+    }
+   ]
+  },
+  "47": {
+   "clip": "6b19465c70d8aa6ffa277a29_iphone15.mp4",
+   "audio": true,
+   "seconds": 7.21,
+   "clip_start_t_ms": 1796818436852.5186,
+   "onsets": []
+  },
+  "48": {
+   "clip": "6b19468470d8aa6ffa277c60_iphone15.mp4",
+   "audio": true,
+   "seconds": 7.06,
+   "clip_start_t_ms": 1796818477759.3694,
+   "onsets": []
+  },
+  "49": {
+   "clip": "6b19469570d8aa6ffa277d50_iphone15.mp4",
+   "audio": true,
+   "seconds": 7.23,
+   "clip_start_t_ms": 1796818575015.962,
+   "onsets": [
+    {
+     "t_s": 3.21,
+     "level": 28.9,
+     "centroid_hz": 3094,
+     "decay_ms": 8,
+     "t_ms": 1796818578226.0
+    },
+    {
+     "t_s": 3.732,
+     "level": 5.0,
+     "centroid_hz": 1624,
+     "decay_ms": 106,
+     "t_ms": 1796818578748.0
+    }
+   ]
+  },
+  "50": {
+   "clip": "6b1946aa70d8aa6ffa277e71_iphone15.mp4",
+   "audio": true,
+   "seconds": 7.14,
+   "clip_start_t_ms": 1796818515877.9607,
+   "onsets": [
+    {
+     "t_s": 4.866,
+     "level": 30.4,
+     "centroid_hz": 5194,
+     "decay_ms": 6,
+     "t_ms": 1796818520744.0
+    },
+    {
+     "t_s": 4.878,
+     "level": 7.8,
+     "centroid_hz": 4309,
+     "decay_ms": 78,
+     "t_ms": 1796818520756.0
+    }
+   ]
+  },
+  "51": {
+   "clip": "6b1946ba70d8aa6ffa277f5f_iphone15.mp4",
+   "audio": true,
+   "seconds": 7.28,
+   "clip_start_t_ms": 1796818612110.072,
+   "onsets": [
+    {
+     "t_s": 3.29,
+     "level": 63.9,
+     "centroid_hz": 5066,
+     "decay_ms": 2,
+     "t_ms": 1796818615400.1
+    }
+   ]
+  },
+  "52": {
+   "clip": "6b1946d170d8aa6ffa27807e_iphone15.mp4",
+   "audio": true,
+   "seconds": 7.14,
+   "clip_start_t_ms": 1796818554491.7925,
+   "onsets": [
+    {
+     "t_s": 6.888,
+     "level": 73.4,
+     "centroid_hz": 4891,
+     "decay_ms": 4,
+     "t_ms": 1796818561379.8
+    }
+   ]
+  },
+  "53": {
+   "clip": "6b1946ea70d8aa6ffa2781bc_iphone15.mp4",
+   "audio": true,
+   "seconds": 7.3,
+   "clip_start_t_ms": 1796818660242.5005,
+   "onsets": [
+    {
+     "t_s": 3.298,
+     "level": 90.0,
+     "centroid_hz": 3767,
+     "decay_ms": 2,
+     "t_ms": 1796818663540.5
+    }
+   ]
+  },
+  "54": {
+   "clip": "6b1946fc70d8aa6ffa2782c1_iphone15.mp4",
+   "audio": true,
+   "seconds": 7.01,
+   "clip_start_t_ms": 1796818597550.2783,
+   "onsets": [
+    {
+     "t_s": 2.042,
+     "level": 85.7,
+     "centroid_hz": 3234,
+     "decay_ms": 2,
+     "t_ms": 1796818599592.3
+    }
+   ]
+  },
+  "55": {
+   "clip": "6b19471370d8aa6ffa2783d4_iphone15.mp4",
+   "audio": true,
+   "seconds": 7.3,
+   "clip_start_t_ms": 1796818700655.1628,
+   "onsets": [
+    {
+     "t_s": 3.55,
+     "level": 5.3,
+     "centroid_hz": 1528,
+     "decay_ms": 58,
+     "t_ms": 1796818704205.2
+    },
+    {
+     "t_s": 5.422,
+     "level": 5.1,
+     "centroid_hz": 2589,
+     "decay_ms": 4,
+     "t_ms": 1796818706077.2
+    },
+    {
+     "t_s": 6.012,
+     "level": 8.6,
+     "centroid_hz": 2895,
+     "decay_ms": 2,
+     "t_ms": 1796818706667.2
+    }
+   ]
+  },
+  "57": {
+   "clip": "6b19473970d8aa6ffa278631_iphone15.mp4",
+   "audio": true,
+   "seconds": 7.32,
+   "clip_start_t_ms": 1796818738751.5457,
+   "onsets": [
+    {
+     "t_s": 3.31,
+     "level": 51.3,
+     "centroid_hz": 3019,
+     "decay_ms": 4,
+     "t_ms": 1796818742061.5
+    },
+    {
+     "t_s": 3.32,
+     "level": 5.9,
+     "centroid_hz": 793,
+     "decay_ms": 86,
+     "t_ms": 1796818742071.5
+    }
+   ]
+  },
+  "58": {
+   "clip": "6b19475170d8aa6ffa278851_iphone15.mp4",
+   "audio": true,
+   "seconds": 7.48,
+   "clip_start_t_ms": 1796818762495.1013,
+   "onsets": [
+    {
+     "t_s": 3.494,
+     "level": 41.5,
+     "centroid_hz": 2206,
+     "decay_ms": 4,
+     "t_ms": 1796818765989.1
+    }
+   ]
+  },
+  "59": {
+   "clip": "6b19476770d8aa6ffa278977_iphone15.mp4",
+   "audio": true,
+   "seconds": 7.12,
+   "clip_start_t_ms": 1796818785156.9138,
+   "onsets": [
+    {
+     "t_s": 3.122,
+     "level": 58.2,
+     "centroid_hz": 4449,
+     "decay_ms": 4,
+     "t_ms": 1796818788278.9
+    }
+   ]
+  },
+  "60": {
+   "clip": "6b19477d70d8aa6ffa278a99_iphone15.mp4",
+   "audio": true,
+   "seconds": 104.66,
+   "clip_start_t_ms": 1796818709549.418,
+   "onsets": [
+    {
+     "t_s": 12.142,
+     "level": 48.9,
+     "centroid_hz": 2807,
+     "decay_ms": 6,
+     "t_ms": 1796818721691.4
+    },
+    {
+     "t_s": 12.152,
+     "level": 39.7,
+     "centroid_hz": 2430,
+     "decay_ms": 4,
+     "t_ms": 1796818721701.4
+    },
+    {
+     "t_s": 15.572,
+     "level": 5.7,
+     "centroid_hz": 1618,
+     "decay_ms": 22,
+     "t_ms": 1796818725121.4
+    },
+    {
+     "t_s": 32.514,
+     "level": 38.1,
+     "centroid_hz": 2712,
+     "decay_ms": 4,
+     "t_ms": 1796818742063.4
+    },
+    {
+     "t_s": 56.44,
+     "level": 40.3,
+     "centroid_hz": 1936,
+     "decay_ms": 4,
+     "t_ms": 1796818765989.4
+    },
+    {
+     "t_s": 78.73,
+     "level": 54.6,
+     "centroid_hz": 4336,
+     "decay_ms": 4,
+     "t_ms": 1796818788279.4
+    },
+    {
+     "t_s": 100.642,
+     "level": 61.6,
+     "centroid_hz": 3541,
+     "decay_ms": 4,
+     "t_ms": 1796818810191.4
+    }
+   ]
+  },
+  "62": {
+   "clip": "6b19479e70d8aa6ffa278c94_iphone15.mp4",
+   "audio": true,
+   "seconds": 7.28,
+   "clip_start_t_ms": 1796818839504.8223,
+   "onsets": [
+    {
+     "t_s": 3.29,
+     "level": 62.4,
+     "centroid_hz": 4425,
+     "decay_ms": 2,
+     "t_ms": 1796818842794.8
+    }
+   ]
+  },
+  "63": {
+   "clip": "6b1947ae70d8aa6ffa278dd3_iphone15.mp4",
+   "audio": true,
+   "seconds": 7.21,
+   "clip_start_t_ms": 1796818856677.771,
+   "onsets": [
+    {
+     "t_s": 3.208,
+     "level": 63.9,
+     "centroid_hz": 2550,
+     "decay_ms": 4,
+     "t_ms": 1796818859885.8
+    }
+   ]
+  },
+  "65": {
+   "clip": "6b1947d270d8aa6ffa278fe8_iphone15.mp4",
+   "audio": true,
+   "seconds": 7.28,
+   "clip_start_t_ms": 1796818891858.1006,
+   "onsets": [
+    {
+     "t_s": 3.268,
+     "level": 100.8,
+     "centroid_hz": 5645,
+     "decay_ms": 4,
+     "t_ms": 1796818895126.1
+    }
+   ]
+  },
+  "66": {
+   "clip": "6b1947e270d8aa6ffa2790d6_iphone15.mp4",
+   "audio": true,
+   "seconds": 105.67,
+   "clip_start_t_ms": 1796818809573.2288,
+   "onsets": [
+    {
+     "t_s": 0.618,
+     "level": 102.7,
+     "centroid_hz": 4667,
+     "decay_ms": 2,
+     "t_ms": 1796818810191.2
+    },
+    {
+     "t_s": 15.458,
+     "level": 12.2,
+     "centroid_hz": 1738,
+     "decay_ms": 4,
+     "t_ms": 1796818825031.2
+    },
+    {
+     "t_s": 15.482,
+     "level": 11.6,
+     "centroid_hz": 2137,
+     "decay_ms": 8,
+     "t_ms": 1796818825055.2
+    },
+    {
+     "t_s": 33.222,
+     "level": 59.6,
+     "centroid_hz": 4532,
+     "decay_ms": 2,
+     "t_ms": 1796818842795.2
+    },
+    {
+     "t_s": 50.312,
+     "level": 72.7,
+     "centroid_hz": 3389,
+     "decay_ms": 4,
+     "t_ms": 1796818859885.2
+    },
+    {
+     "t_s": 50.336,
+     "level": 11.3,
+     "centroid_hz": 3802,
+     "decay_ms": 46,
+     "t_ms": 1796818859909.2
+    },
+    {
+     "t_s": 63.606,
+     "level": 64.0,
+     "centroid_hz": 6525,
+     "decay_ms": 4,
+     "t_ms": 1796818873179.2
+    },
+    {
+     "t_s": 63.63,
+     "level": 17.5,
+     "centroid_hz": 4011,
+     "decay_ms": 72,
+     "t_ms": 1796818873203.2
+    },
+    {
+     "t_s": 85.554,
+     "level": 73.3,
+     "centroid_hz": 3721,
+     "decay_ms": 2,
+     "t_ms": 1796818895127.2
+    },
+    {
+     "t_s": 101.666,
+     "level": 65.4,
+     "centroid_hz": 2645,
+     "decay_ms": 4,
+     "t_ms": 1796818911239.2
+    }
+   ]
+  },
+  "67": {
+   "clip": "6b1947f370d8aa6ffa2791b3_iphone15.mp4",
+   "audio": true,
+   "seconds": 7.11,
+   "clip_start_t_ms": 1796818924788.6707,
+   "onsets": [
+    {
+     "t_s": 3.082,
+     "level": 60.4,
+     "centroid_hz": 2732,
+     "decay_ms": 4,
+     "t_ms": 1796818927870.7
+    },
+    {
+     "t_s": 3.092,
+     "level": 7.3,
+     "centroid_hz": 559,
+     "decay_ms": 4,
+     "t_ms": 1796818927880.7
+    }
+   ]
+  },
+  "68": {
+   "clip": "6b19480470d8aa6ffa2792b7_iphone15.mp4",
+   "audio": true,
+   "seconds": 7.14,
+   "clip_start_t_ms": 1796818942569.4722,
+   "onsets": [
+    {
+     "t_s": 3.152,
+     "level": 13.2,
+     "centroid_hz": 1224,
+     "decay_ms": 10,
+     "t_ms": 1796818945721.5
+    }
+   ]
+  },
+  "69": {
+   "clip": "6b19482170d8aa6ffa27940c_iphone15.mp4",
+   "audio": true,
+   "seconds": 128.33,
+   "clip_start_t_ms": 1796818849630.9941,
+   "onsets": [
+    {
+     "t_s": 10.254,
+     "level": 68.5,
+     "centroid_hz": 3360,
+     "decay_ms": 6,
+     "t_ms": 1796818859885.0
+    },
+    {
+     "t_s": 23.548,
+     "level": 66.7,
+     "centroid_hz": 6730,
+     "decay_ms": 4,
+     "t_ms": 1796818873179.0
+    },
+    {
+     "t_s": 23.572,
+     "level": 16.0,
+     "centroid_hz": 4299,
+     "decay_ms": 82,
+     "t_ms": 1796818873203.0
+    },
+    {
+     "t_s": 45.496,
+     "level": 72.4,
+     "centroid_hz": 3779,
+     "decay_ms": 2,
+     "t_ms": 1796818895127.0
+    },
+    {
+     "t_s": 61.598,
+     "level": 5.4,
+     "centroid_hz": 2250,
+     "decay_ms": 156,
+     "t_ms": 1796818911229.0
+    },
+    {
+     "t_s": 61.608,
+     "level": 60.4,
+     "centroid_hz": 2549,
+     "decay_ms": 4,
+     "t_ms": 1796818911239.0
+    },
+    {
+     "t_s": 71.288,
+     "level": 7.9,
+     "centroid_hz": 2684,
+     "decay_ms": 4,
+     "t_ms": 1796818920919.0
+    },
+    {
+     "t_s": 78.24,
+     "level": 49.7,
+     "centroid_hz": 2408,
+     "decay_ms": 4,
+     "t_ms": 1796818927871.0
+    },
+    {
+     "t_s": 78.25,
+     "level": 7.6,
+     "centroid_hz": 555,
+     "decay_ms": 4,
+     "t_ms": 1796818927881.0
+    },
+    {
+     "t_s": 96.094,
+     "level": 13.4,
+     "centroid_hz": 756,
+     "decay_ms": 6,
+     "t_ms": 1796818945725.0
+    },
+    {
+     "t_s": 124.326,
+     "level": 47.1,
+     "centroid_hz": 2019,
+     "decay_ms": 6,
+     "t_ms": 1796818973957.0
+    },
+    {
+     "t_s": 128.174,
+     "level": 11.4,
+     "centroid_hz": 1841,
+     "decay_ms": 6,
+     "t_ms": 1796818977805.0
+    }
+   ]
+  },
+  "70": {
+   "clip": "6b19486270d8aa6ffa279758_iphone15.mp4",
+   "audio": true,
+   "seconds": 7.05,
+   "clip_start_t_ms": 1796818955086.5813,
+   "onsets": []
+  },
+  "71": {
+   "clip": "6b19487270d8aa6ffa27989c_iphone15.mp4",
+   "audio": true,
+   "seconds": 7.13,
+   "clip_start_t_ms": 1796818971711.958,
+   "onsets": [
+    {
+     "t_s": 2.244,
+     "level": 48.7,
+     "centroid_hz": 3046,
+     "decay_ms": 6,
+     "t_ms": 1796818973956.0
+    },
+    {
+     "t_s": 2.254,
+     "level": 6.8,
+     "centroid_hz": 748,
+     "decay_ms": 10,
+     "t_ms": 1796818973966.0
+    },
+    {
+     "t_s": 6.092,
+     "level": 8.0,
+     "centroid_hz": 1985,
+     "decay_ms": 8,
+     "t_ms": 1796818977804.0
+    }
+   ]
+  },
+  "73": {
+   "clip": "6b19489770d8aa6ffa279b77_iphone15.mp4",
+   "audio": true,
+   "seconds": 84.77,
+   "clip_start_t_ms": 1796819008526.2366,
+   "onsets": [
+    {
+     "t_s": 30.214,
+     "level": 19.4,
+     "centroid_hz": 1577,
+     "decay_ms": 8,
+     "t_ms": 1796819038740.2
+    },
+    {
+     "t_s": 30.224,
+     "level": 5.0,
+     "centroid_hz": 680,
+     "decay_ms": 80,
+     "t_ms": 1796819038750.2
+    },
+    {
+     "t_s": 46.95,
+     "level": 65.2,
+     "centroid_hz": 3767,
+     "decay_ms": 4,
+     "t_ms": 1796819055476.2
+    },
+    {
+     "t_s": 53.872,
+     "level": 6.1,
+     "centroid_hz": 2189,
+     "decay_ms": 4,
+     "t_ms": 1796819062398.2
+    },
+    {
+     "t_s": 65.082,
+     "level": 25.3,
+     "centroid_hz": 1299,
+     "decay_ms": 6,
+     "t_ms": 1796819073608.2
+    },
+    {
+     "t_s": 83.802,
+     "level": 41.7,
+     "centroid_hz": 1783,
+     "decay_ms": 4,
+     "t_ms": 1796819092328.2
+    }
+   ]
+  },
+  "74": {
+   "clip": "6b1948a870d8aa6ffa279cac_iphone15.mp4",
+   "audio": true,
+   "seconds": 67.11,
+   "clip_start_t_ms": 1796819026184.8499,
+   "onsets": [
+    {
+     "t_s": 12.554,
+     "level": 20.9,
+     "centroid_hz": 2067,
+     "decay_ms": 10,
+     "t_ms": 1796819038738.8
+    },
+    {
+     "t_s": 29.292,
+     "level": 57.3,
+     "centroid_hz": 3072,
+     "decay_ms": 4,
+     "t_ms": 1796819055476.8
+    },
+    {
+     "t_s": 36.212,
+     "level": 5.0,
+     "centroid_hz": 2707,
+     "decay_ms": 10,
+     "t_ms": 1796819062396.8
+    },
+    {
+     "t_s": 47.422,
+     "level": 28.0,
+     "centroid_hz": 1819,
+     "decay_ms": 6,
+     "t_ms": 1796819073606.8
+    },
+    {
+     "t_s": 66.142,
+     "level": 49.7,
+     "centroid_hz": 2353,
+     "decay_ms": 4,
+     "t_ms": 1796819092326.8
+    }
+   ]
+  },
+  "75": {
+   "clip": "6b1948b970d8aa6ffa279dc8_iphone15.mp4",
+   "audio": true,
+   "seconds": 7.04,
+   "clip_start_t_ms": 1796819042169.2576,
+   "onsets": []
+  },
+  "76": {
+   "clip": "6b1948cc70d8aa6ffa279f24_iphone15.mp4",
+   "audio": true,
+   "seconds": 7.17,
+   "clip_start_t_ms": 1796819061427.9724,
+   "onsets": [
+    {
+     "t_s": 0.97,
+     "level": 7.3,
+     "centroid_hz": 2437,
+     "decay_ms": 4,
+     "t_ms": 1796819062398.0
+    }
+   ]
+  }
+ }
+}

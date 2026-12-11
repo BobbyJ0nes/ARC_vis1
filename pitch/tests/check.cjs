@@ -2,10 +2,10 @@
 // check ~ drives the pitch page from disk in a headless browser: the clock, the keys, the camera, the controller
 // (frames fed by hand, then a recorded stream through the real bridge), and pictures to look at.
 // one PASS / FAIL line per check; exits non-zero on any FAIL.
-// run: node analysis/pitch/tests/check.cjs [folder for the pictures]
+// run: node pitch/tests/check.cjs [folder for the pictures]
 const path = require('path'), fs = require('fs'), os = require('os');
 const { spawn } = require('child_process');
-const { chromium } = require('C:/CCL_BBY/Cloud_city_VAULT/BASAIRA/01-Projects/JS_funds/node_modules/playwright-core');
+const { chromium } = require(process.env.PLAYWRIGHT_CORE || 'playwright-core');   // PLAYWRIGHT_CORE: a copy of playwright-core elsewhere
 const ROOT = path.resolve(__dirname, '../..');
 const out = process.argv[2] || path.join(ROOT, 'pitch/shots/review');
 const url = 'file:///' + path.join(ROOT, 'pitch/index.html').replace(/\\/g, '/');

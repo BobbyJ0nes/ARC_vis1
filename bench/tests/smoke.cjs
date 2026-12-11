@@ -2,9 +2,9 @@
 // smoke ~ drive bench (the frame and view one) from disk in a headless browser and print one line per check
 // (PASS / FAIL / NOTE). it loads the page by file:// URL, uses the real controls where it can (clicks on the
 // timeline's own markers, drags on the dividers, keys), reads the state back, and leaves no tags behind.
-// run: node analysis/bench/tests/smoke.cjs [--shots <folder>]   (with --shots it also saves the four review pictures)
+// run: node bench/tests/smoke.cjs [--shots <folder>]   (with --shots it also saves the four review pictures)
 const path = require('path');
-const { chromium } = require('C:/CCL_BBY/Cloud_city_VAULT/BASAIRA/01-Projects/JS_funds/node_modules/playwright-core');
+const { chromium } = require(process.env.PLAYWRIGHT_CORE || 'playwright-core');   // PLAYWRIGHT_CORE: a copy of playwright-core elsewhere
 const url = 'file:///' + path.resolve(__dirname, '..', 'index.html').replace(/\\/g, '/');
 const shotsAt = process.argv.indexOf('--shots');
 const shots = shotsAt > 0 ? process.argv[shotsAt + 1] : null;
@@ -254,12 +254,12 @@ function controlsSeen() {
     return {
       open: !dr.hidden, sections: [...dr.querySelectorAll('.dsec')].map((x) => x.getAttribute('aria-label')),
       moved: ['calm', 'brk', 'rule-reset', 'count-jumps', 'layer-tracker', 'layer-sound', 'tags-export', 'tags-import', 'tags-file', 'tag-count', 'opt-two-axes', 'opt-near', 'layout-reset'].filter((id) => !inside(id)),
-      links: [...dr.querySelectorAll('.links a')].map((a) => a.getAttribute('href')),
+      links: [...dr.querySelectorAll('.links a')].map((a) => a.dataset.way),
       cautions: /clip clocks are unverified, and the clip filed under delivery 36 shows a different ball/.test(dr.textContent) && /at most one contact per delivery/.test(dr.textContent) && /nothing here is filled in for you/.test(dr.textContent),
       gone: ['[data-pop="rule"]', '[data-pop="others"]', '[data-pop="tags"]', '#start', '#start-hide'].filter((sel) => document.querySelector(sel)), topCtl
     };
   });
-  line(drawer.open && drawer.sections.join('|') === 'how it reads|other readers|your tags|view options|layout|other pages' && !drawer.moved.length && drawer.links.join() === '../needle/index.html,../weave/index.html' && drawer.cautions && !drawer.gone.length,
+  line(drawer.open && drawer.sections.join('|') === 'how it reads|other readers|your tags|view options|layout|other pages' && !drawer.moved.length && drawer.links.join() === 'overview,needle,pitch,hands' && drawer.cautions && !drawer.gone.length,
     'the settings drawer holds the controls that moved, in order, with their cautions', drawer.sections.join(' · ') + (drawer.moved.length ? ' | missing: ' + drawer.moved.join(', ') : '') + (drawer.gone.length ? ' | still on the page: ' + drawer.gone.join(', ') : ''));
   line(drawer.topCtl.length === 5 && drawer.topCtl.includes('settings') && drawer.topCtl.includes('a short guide'), 'the top bar holds the three views, "?" and "settings"', drawer.topCtl.join(', '));
   /* the rule: 914 at the default, a different count after a slider moves, 914 again after */

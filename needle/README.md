@@ -4,7 +4,7 @@
 > _working name._ rename it.
 
 what the ball felt, one recorded sample at a time.
-a second way in to the same rows as `../weave/`. simpler: one box, one strip, one wall.
+a simpler way in to the rows than the weave (an earlier page, kept outside the repository): one box, one strip, one wall.
 
 ## open
 
@@ -66,8 +66,11 @@ it is found from the samples alone: the accelerometer for "still", position for 
 from the project root:
 
 ```sh
-python analysis/scripts/build_needle_data.py
+python needle/tools/build_rows.py            # writes data/raw.js
+python needle/tools/build_rows.py --check    # rebuilds in memory and compares. writes nothing
 ```
+
+needs the original database (`data/training/lbw.sqlite`), which is not in the repository.
 
 opens the database read-only. stops if any row is flagged as an invalid location.
 

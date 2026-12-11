@@ -190,7 +190,8 @@
     try { return JSON.parse(sessionStorage.getItem(SESSION) || 'null') || {}; } catch (e) { return {}; }
   }
   const saved = readSession();
-  let di0 = list.findIndex((d) => d.id === saved.id);
+  const asked = window.LINKS ? window.LINKS.asked : null;      // ?d=<number> in the address: the delivery another page was showing
+  let di0 = list.findIndex((d) => d.id === (asked != null ? asked : saved.id));
   if (di0 < 0) di0 = Math.max(0, list.findIndex((d) => d.id === 38));
   const d0 = list[di0];
 
@@ -290,6 +291,12 @@
     if (why !== 'mode' && why !== 'delivery') return;
     try { sessionStorage.setItem(SESSION, JSON.stringify({ mode: s.mode, id: list[s.di].id })); } catch (e) { /* storage blocked: fine */ }
   });
+
+  /* the address and the links to the other pages follow the delivery (../needle/js/links.js) */
+  if (window.LINKS) {
+    window.LINKS.show(d0.id);
+    B.on((s, why) => { if (why === 'delivery') window.LINKS.show(list[s.di].id); });
+  }
 
   B.choose = function (di) {
     di = clamp(di, 0, list.length - 1);

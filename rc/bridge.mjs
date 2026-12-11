@@ -10,14 +10,17 @@
        -> http://127.0.0.1:5198/events      read by rc.js in the page
 
    node built-ins only. listens on this laptop alone (127.0.0.1). it reads the controller; it sends it nothing
-   but what the CLI itself sends to keep the link open. it also hands out the pages in analysis/ read-only,
-   so http://127.0.0.1:5198/pitch/ works where a browser stops a page on disk from reaching the bridge.
+   but what the CLI itself sends to keep the link open.
 
-     node analysis/rc/bridge.mjs                  the controller at its last known address
-     node analysis/rc/bridge.mjs --ip 172.20.10.3 another address
-     node analysis/rc/bridge.mjs --ip auto        let the CLI look for it on the local network
-     node analysis/rc/bridge.mjs --plain          the CLI's own defaults (no --handshake, one connection)
-     node analysis/rc/bridge.mjs --replay f.ndjson [--once]   no controller: play back a recorded stream
+   it is also the one local server for the whole project: http://127.0.0.1:5198/ is the overview, and
+   /needle/ /bench/ /pitch/ /rc/ are the pages, read-only. with no controller, or no CLI, it still serves them.
+
+     node rc/bridge.mjs                  the controller at its last known address
+     node rc/bridge.mjs --ip 172.20.10.3 another address
+     node rc/bridge.mjs --ip auto        let the CLI look for it on the local network
+     node rc/bridge.mjs --plain          the CLI's own defaults (no --handshake, one connection)
+     node rc/bridge.mjs --replay f.ndjson [--once]   no controller: play back a recorded stream
+     node rc/bridge.mjs --no-controller  the pages only: the controller is left alone
 
    anything else on the command line is handed to the CLI (for example --handshake).
    RC_BRIDGE_PORT changes the local port; DJI_RC_BIN or --bin points at another copy of the CLI. */
@@ -34,9 +37,14 @@ const PORT = Number(process.env.RC_BRIDGE_PORT || 5198);
 const LAST_IP = '172.20.10.2';            // the RC's address on the phone hotspot, 10.11.26 and again 11.12.26. DHCP: it can change
 const KNOWN_SHA = '09b1a394a657dacc5fd994770805afbca5e301acb4d78b384bf80e6b3ebe5ba7';   // the CLI recorded in ANIMA's DJI-RC-JOYSTICK.md
 const SEEN_FILE = join(HERE, 'seen.json');
-const WEB_ROOT = resolve(HERE, '..');     // analysis/: the pages can also be opened through the bridge, as http://127.0.0.1:5198/pitch/
+/* what is handed out, read-only, and nothing else in the repository: the four pieces from their own folders,
+   and everything else from docs/ (the overview's published copy, with its events and clips). */
+const REPO = resolve(HERE, '..');
+const PIECES = ['needle', 'bench', 'pitch', 'rc'];
+const SITE = join(REPO, 'docs');
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8',
-  '.json': 'application/json', '.png': 'image/png', '.svg': 'image/svg+xml', '.md': 'text/plain; charset=utf-8', '.txt': 'text/plain; charset=utf-8' };
+  '.json': 'application/json', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.svg': 'image/svg+xml',
+  '.ico': 'image/x-icon', '.mp4': 'video/mp4', '.webm': 'video/webm', '.md': 'text/plain; charset=utf-8', '.txt': 'text/plain; charset=utf-8' };
 
 const argv = process.argv.slice(2);
 function take(name, flag) {
@@ -45,7 +53,7 @@ function take(name, flag) {
   if (flag) { argv.splice(i, 1); return true; }
   const v = argv[i + 1]; argv.splice(i, 2); return v;
 }
-const replay = take('--replay'), once = take('--once', true), binArg = take('--bin'), plain = take('--plain', true);
+const replay = take('--replay'), once = take('--once', true), binArg = take('--bin'), plain = take('--plain', true), pagesOnly = take('--no-controller', true);
 /* the RM330 closes each connection after about a tenth of a second and now and then accepts one and says nothing,
    which the CLI only gives up on after a full second. measured 11.12.26, 24 s each: answering the controller's
    polls (--handshake) reconnects in 10 ms where the default takes 105, and a second overlapping link covers the
@@ -151,23 +159,35 @@ const server = createServer((req, res) => {
     req.on('close', () => clients.delete(res));
     return;
   }
-  if (url === '/' || url === '/status') {
+  if (url === '/status') {
     res.writeHead(200, { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*' });
     res.end(JSON.stringify({ bridge: 'arc rc', ...statusNow(), info, last, seen }, null, 1));
     return;
   }
   // the pages themselves, read-only, for a browser that will not let a page on disk talk to this laptop
-  if (req.method === 'GET' && file(url, res)) return;
+  if (req.method === 'GET' && file(url, req, res)) return;
   res.writeHead(404).end();
 });
-function file(url, res) {
+function file(url, req, res) {
   let rel;
   try { rel = decodeURIComponent(url); } catch (e) { return false; }
   if (rel.endsWith('/')) rel += 'index.html';
-  const at = resolve(WEB_ROOT, '.' + rel), type = TYPES[extname(at).toLowerCase()];
-  if (!type || !at.startsWith(WEB_ROOT + sep) || !existsSync(at) || !statSync(at).isFile()) return false;
-  res.writeHead(200, { 'Content-Type': type, 'Cache-Control': 'no-store' });
-  createReadStream(at).pipe(res);
+  const piece = PIECES.find((p) => rel.startsWith('/' + p + '/'));
+  const root = piece ? join(REPO, piece) : SITE;
+  const at = resolve(root, '.' + (piece ? rel.slice(piece.length + 1) : rel)), type = TYPES[extname(at).toLowerCase()];
+  if (!type || !at.startsWith(root + sep) || !existsSync(at) || !statSync(at).isFile()) return false;
+  const size = statSync(at).size, head = { 'Content-Type': type, 'Cache-Control': 'no-store', 'Accept-Ranges': 'bytes' };
+  // a clip is asked for in parts (the overview seeks in its videos)
+  const m = /^bytes=(\d*)-(\d*)$/.exec(req.headers.range || '');
+  if (m && (m[1] || m[2])) {
+    const a = Math.max(0, m[1] ? +m[1] : size - +m[2]), b = Math.min(size - 1, m[1] && m[2] ? +m[2] : size - 1);
+    if (a > b) { res.writeHead(416, { 'Content-Range': 'bytes */' + size }).end(); return true; }
+    res.writeHead(206, { ...head, 'Content-Range': `bytes ${a}-${b}/${size}`, 'Content-Length': b - a + 1 });
+    createReadStream(at, { start: a, end: b }).pipe(res);
+  } else {
+    res.writeHead(200, { ...head, 'Content-Length': size });
+    createReadStream(at).pipe(res);
+  }
   return true;
 }
 server.on('error', (e) => {
@@ -180,8 +200,9 @@ server.on('error', (e) => {
 let child = null, stopping = false;
 function findCli() {
   const here = process.platform === 'win32' ? 'dji-rc-joystick.exe' : 'dji-rc-joystick';
-  const tries = [binArg, process.env.DJI_RC_BIN, join(HERE, here),
-    resolve(HERE, '../../../../../ANIMA/ANIMA.interact-rc/ANIMA.interact', here)].filter(Boolean);
+  // --bin, DJI_RC_BIN, rc/bin/ (kept out of git), beside this file, then where it sits on the laptop this was built on
+  const tries = [binArg, process.env.DJI_RC_BIN, join(HERE, 'bin', here), join(HERE, here),
+    resolve(HERE, '../../../../ANIMA/ANIMA.interact-rc/ANIMA.interact', here)].filter(Boolean);
   return tries.find((p) => existsSync(p)) || null;
 }
 function startCli(bin) {
@@ -215,16 +236,19 @@ function startReplay(file) {
 
 server.listen(PORT, '127.0.0.1', () => {
   if (replay) { say(`http://127.0.0.1:${PORT}/events  (replaying ${replay}${once ? ', once' : ''})`); startReplay(replay); return; }
-  const bin = findCli();
+  const bin = pagesOnly ? null : findCli();
+  say(`the pages: http://127.0.0.1:${PORT}/   (overview)   /needle/ /bench/ /pitch/ /rc/`);
   if (!bin) {
-    say('dji-rc-joystick.exe not found. it is expected in ANIMA.interact-rc/ANIMA.interact, or beside this file; --bin or DJI_RC_BIN points elsewhere.');
-    process.exit(1);
+    // no controller is fine: the pages are still served, and they work with mouse and keys
+    status.phase = 'no cli';
+    say(pagesOnly ? 'the pages only: the controller is left alone.' : 'no controller: dji-rc-joystick was not found (rc/bin/, --bin or DJI_RC_BIN). serving the pages without it.');
+    return;
   }
   try {
     const sha = createHash('sha256').update(readFileSync(bin)).digest('hex');
     if (sha !== KNOWN_SHA) say('note: this CLI is not the copy recorded on 10.11.26 (its SHA-256 differs).');
   } catch (e) { /* unreadable: spawn will say so */ }
-  say(`http://127.0.0.1:${PORT}/events  (controller: ${ipArg}, cli: ${bin})`);
+  say(`the controller: http://127.0.0.1:${PORT}/events  (at ${ipArg}, cli: ${bin})`);
   startCli(bin);
 });
 

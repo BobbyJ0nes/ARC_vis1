@@ -1,9 +1,11 @@
 // written by Claude (Fable 5.2) in session with Bobby, 10.12.26. not Bobby's code.
 // drive the needle page from disk in a headless browser: check every control, save pictures to look at.
-// run: node analysis/needle/tests/check.cjs <folder for the pictures>
-const { chromium } = require('C:/CCL_BBY/Cloud_city_VAULT/BASAIRA/01-Projects/JS_funds/node_modules/playwright-core');
+// run: node needle/tests/check.cjs <folder for the pictures>
+// needs playwright-core and Chrome or Edge. PLAYWRIGHT_CORE can point at a copy of playwright-core elsewhere.
+const path = require('path');
+const { chromium } = require(process.env.PLAYWRIGHT_CORE || 'playwright-core');
 const out = process.argv[2];
-const url = 'file:///C:/CCL_BBY/Cloud_city_VAULT/BASAIRA/01-Projects/_basaira_cc_/y3/arc/analysis/needle/index.html';
+const url = 'file:///' + path.resolve(__dirname, '..', 'index.html').split(path.sep).join('/');
 (async () => {
   let browser;
   try { browser = await chromium.launch(); } catch (e) { browser = await chromium.launch({ channel: 'msedge' }); }

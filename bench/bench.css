@@ -63,6 +63,9 @@ kbd { font-family: var(--font-m); font-size: 11px; color: var(--faint); margin-r
 .links { display: flex; gap: 14px; }
 .links a { color: var(--text2); text-decoration: underline; text-decoration-color: var(--hair2); text-underline-offset: 3px; }
 .links a:hover { color: var(--text); text-decoration-color: var(--text2); }
+/* the way to the other pages, beside the tools. in a narrow window it is only in the settings drawer */
+.tools .ways { margin-right: 10px; white-space: nowrap; }
+@media (max-width: 1280px) { .tools .ways { display: none; } }
 
 /* buttons: real ones, flat, a border you can see */
 .btn, .tog, .seg button { background: var(--panel); border: 1px solid var(--hair2); border-radius: 4px; padding: 3px 9px; color: var(--text2); white-space: nowrap; line-height: 1.35; }

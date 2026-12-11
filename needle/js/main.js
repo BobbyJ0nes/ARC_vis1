@@ -71,6 +71,7 @@
     S.di = clamp(di, 0, list.length - 1);
     const d = sel();
     S.pos = S.posF = clamp(d.zero + rel, d.slot[0], d.slot[d.n - 1]);
+    if (window.LINKS) window.LINKS.show(d.id);        // the address and the links to the other pages follow
     frame(S.span);
     kick();
   }
@@ -295,7 +296,10 @@
 
   /* ---------------------------------------------------------------- open */
   $('made').textContent = list.length + ' deliveries · ' + data.rows.toLocaleString('en-GB') + ' samples · data made ' + data.made;
-  S.di = Math.max(0, list.findIndex((d) => d.id === 38));
+  const asked = window.LINKS ? window.LINKS.asked : null;      // ?d=<number>: the delivery another page was showing
+  S.di = list.findIndex((d) => d.id === asked);
+  if (S.di < 0) S.di = Math.max(0, list.findIndex((d) => d.id === 38));
+  if (window.LINKS) window.LINKS.show(sel().id);
   S.pos = S.posF = sel().zero - P.before;
   frame('second');
   press('speed', S.speed);
