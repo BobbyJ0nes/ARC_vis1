@@ -1,0 +1,123 @@
+/* written by Claude (Opus 5.5) as a worker for Claude (Fable 5.2), in session with Bobby, 11.12.26 (v2: 11.12.26). not Bobby's code. */
+/* two.css ~ the layout and skin of view two (side by side), scoped under .two, plus its title menu (.tw-menu, which
+   floats on the page). four windows stacked by B.split: the stage (two boxes with a divider, each title its picker),
+   the timeline, the pitch, and the analysis (sentences beside the table). overlays sit over canvases as in view one:
+   the layer lets the pointer through except on its own words and controls. tokens come from bench.css. */
+
+.two { height: 100%; }
+.two .panel { position: relative; }
+
+/* the two clips' inks, as swatches beside neutral text (in the view and in its menu) */
+.two .abs, .tw-menu .abs { display: inline-block; width: 10px; height: 10px; border-radius: 2px; flex: none; vertical-align: -1px; }
+.two .abs.a, .tw-menu .abs.a { background: var(--ink-a); }
+.two .abs.b, .tw-menu .abs.b { background: var(--ink-b); }
+
+/* ---------------------------------------------------------------- the stage: two boxes, a divider between them */
+.two .tw-boxes { position: absolute; inset: 0; }
+.two .tw-half { position: relative; }
+.two .tw-host { position: absolute; inset: 0; }
+.two .tw-one { position: absolute; inset: 0; z-index: 1; }
+.two .tw-host canvas, .two .tw-one canvas { cursor: grab; touch-action: none; }
+/* one box over the whole stage: the divider would cut through it */
+.two .tw-boxes.is-one > .gutter { visibility: hidden; }
+
+/* each title is its picker. A's stops short of the swap button; B's starts after it */
+.two .tw-title { gap: 8px; }
+.two .tw-half[data-side="a"] .tw-title { right: 28px; }
+.two .tw-half[data-side="b"] .tw-title { left: 30px; }
+.two .tw-title .spacer { pointer-events: none; }
+.two .tw-pick { display: inline-flex; align-items: center; gap: 7px; min-width: 0; flex: 0 1 auto; margin-left: -6px; padding: 2px 7px 2px 5px; background: transparent; border: 1px solid transparent; border-radius: 4px; color: var(--text); font-size: 15px; font-weight: 600; letter-spacing: .02em; white-space: nowrap; }
+.two .tw-pick:hover, .two .tw-pick[aria-expanded="true"] { border-color: var(--hair2); background: rgba(14, 20, 17, .88); }
+.two .tw-who { overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.two .tw-caret { color: var(--text2); font-size: 12.5px; font-weight: 400; line-height: 1; }
+.two .tw-title .chip { flex: none; }
+.two .tw-match { flex: none; padding: 2px 9px; font-size: 12px; }
+.two .tw-match:disabled { opacity: .45; cursor: help; }
+/* the swap button straddles the divider (the 7 px gutter just left of B's half) */
+.two .tw-swap { position: absolute; z-index: 4; top: 7px; left: 0; transform: translateX(calc(-50% - 3.5px)); padding: 2px 8px; font-size: 12px; }
+/* the switch's one line, only while it is on */
+.two .tw-say { top: 37px; right: 12px; max-width: calc(100% - 24px); text-align: right; color: var(--text2); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* an empty half: its picker in the middle, with one line on how to fill it */
+.two .tw-empty { position: absolute; inset: 0; z-index: 3; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 9px; padding: 0 18px; pointer-events: none; }
+.two .tw-empty > * { pointer-events: auto; }
+.two .tw-empty .tw-pick { margin: 0; padding: 5px 12px; border-color: var(--hair2); background: var(--panel); }
+.two .tw-empty .tw-pick:hover, .two .tw-empty .tw-pick[aria-expanded="true"] { border-color: var(--accent); }
+.two .tw-eline { color: var(--text2); font-size: 12.5px; text-align: center; max-width: 100%; }
+
+/* each readout carries its clip's swatch and stays inside its half; B's stops short of play and pace (about 215 px)
+   and wraps upward when its words are long. in one box, B's moves to the right, above play and pace, off the box */
+.two .ov-read { right: 12px; }
+.two .tw-half[data-side="b"] .ov-read { right: 240px; }
+.two .ov-read .rd-main, .two .ov-read .rd-axes { white-space: normal; }
+.two .ov-read .rd-axes { flex-wrap: wrap; row-gap: 0; }
+.two .ov-read .abs { margin-right: 7px; vertical-align: 0; }
+.two .tw-boxes.is-one .tw-half[data-side="b"] .ov-read { left: auto; right: 12px; bottom: 44px; align-items: flex-end; }
+
+/* the hint sits above the two readouts, not between them */
+.two .tw-stage .stage-hint { bottom: 54px; }
+
+/* ---------------------------------------------------------------- the timeline and the pitch */
+.two .tw-tsub { color: var(--faint); font-size: 12px; white-space: nowrap; }
+.two .tw-blank { position: absolute; inset: 0; z-index: 1; display: flex; align-items: center; justify-content: center; color: var(--faint); pointer-events: none; }
+/* both clips' places at now, each with its swatch, over the pitch's own readout (top right, or the far end when thin) */
+.two .tw-where { position: absolute; z-index: 2; top: 4px; display: flex; flex-direction: column; gap: 1px; padding: 2px 6px 3px; background: var(--surface); font-family: var(--font-m); font-size: 11px; color: var(--text); pointer-events: none; }
+.two .tw-where.near { right: 14px; }
+.two .tw-where.far { left: 98px; }
+.two .tw-wl { display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+
+/* ---------------------------------------------------------------- the analysis: sentences beside the measures */
+.two .tw-says { flex: 1 1 auto; min-height: 0; overflow: auto; padding: 8px 10px; display: flex; flex-direction: column; gap: 6px; }
+.two .tw-says .say { color: var(--text); }
+.two .tw-says .tw-apart { color: var(--text2); }
+.two .tw-says .tw-what { color: var(--faint); font-size: 12px; }
+.two .tw-measp .phead .sub { font-size: 12px; }
+
+.two table.tw-table { border-collapse: separate; border-spacing: 0; width: 100%; font-size: 12px; }
+.two .tw-table thead th { position: sticky; top: 0; z-index: 2; background: var(--panel); border-bottom: 1px solid var(--hair2); padding: 5px 8px 4px; font-weight: 400; color: var(--text); text-align: right; white-space: nowrap; }
+.two .tw-table thead th .abs { margin-right: 5px; }
+.two .tw-table thead th .who { display: block; color: var(--text2); font-family: var(--font-m); font-size: 11px; }
+.two .tw-table thead th.cd { color: var(--text2); vertical-align: top; }
+.two .tw-table th, .two .tw-table td { padding: 2px 8px; border-bottom: 1px solid var(--hair); white-space: nowrap; line-height: 1.35; background: var(--panel); }
+.two .tw-table tbody th.mname { text-align: left; font-weight: 400; color: var(--text2); cursor: help; }
+.two .tw-table th.mname .u { margin-left: 6px; color: var(--faint); font-size: 11px; }
+.two .tw-table td { font-family: var(--font-m); font-variant-numeric: tabular-nums; text-align: right; color: var(--text); }
+.two .tw-table td.d { color: var(--text2); }
+.two .tw-table td.nil { text-align: center; color: var(--faint); }
+.two .tw-table td.txt { font-family: var(--font-d); max-width: 150px; overflow: hidden; text-overflow: ellipsis; }
+.two .tw-table td.tagcell { padding: 1px 8px; }
+.two .tw-table .tagc select { width: 104px; }
+.two .tw-table td.lnk { font-family: var(--font-d); }
+.two .tw-table td.lnk .link { font-size: 12px; }
+.two .tw-table tbody.ctx tr:last-child > * { border-bottom: 1px solid var(--hair2); }
+.two .tw-table tbody.ms tr:hover > * { background: #121b16; }
+
+/* ---------------------------------------------------------------- the title menu (floats on the page) */
+.pop.tw-menu { position: fixed; right: auto; padding: 0; gap: 0; z-index: 46; overflow-y: auto; overscroll-behavior: contain; }
+.tw-menu .tw-mhead { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; gap: 8px; min-width: 0; padding: 9px 12px 8px; background: var(--panel); border-bottom: 1px solid var(--hair2); color: var(--text2); font-size: 12.5px; white-space: nowrap; }
+.tw-menu .tw-mhead b { color: var(--text); font-weight: 600; }
+.tw-menu .tw-mhead .tw-mnote { overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.tw-menu .tw-mgroup { padding: 6px 0 5px; border-bottom: 1px solid var(--hair); }
+.tw-menu .tw-mtitle { padding: 2px 12px 3px; color: var(--text2); font-size: 12px; letter-spacing: .03em; }
+.tw-menu .tw-msub { padding: 0 12px 4px; color: var(--faint); font-size: 11.5px; }
+.tw-menu .tw-mnone { padding: 1px 12px 5px; color: var(--faint); font-size: 12px; }
+.tw-menu .tw-mfoot { padding: 8px 12px 10px; color: var(--faint); font-size: 11.5px; }
+.tw-menu .tw-mi { display: grid; grid-template-columns: 26px 52px 70px minmax(0, 1fr) 26px; align-items: center; gap: 8px; width: 100%; padding: 3px 12px 3px 10px; background: none; border: 0; border-left: 2px solid transparent; color: var(--text); font-size: 12.5px; text-align: left; white-space: nowrap; }
+.tw-menu .tw-mi:hover, .tw-menu .tw-mi:focus-visible { background: #15201a; outline: none; }
+.tw-menu .tw-mi.here { border-left-color: var(--accent); background: #131d17; }
+.tw-menu .tw-mi .chip { justify-self: start; }
+.tw-menu .tw-mno { font-family: var(--font-m); color: var(--text); text-align: right; }
+.tw-menu .tw-msp { font-family: var(--font-m); color: var(--text2); font-size: 12px; }
+.tw-menu .tw-mnote { color: var(--text); overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.tw-menu .tw-min { font-family: var(--font-m); color: var(--text2); font-size: 11px; text-align: right; }
+.tw-menu .tw-mj { grid-template-columns: 64px 70px 92px minmax(0, 1fr) 14px 26px; }
+.tw-menu .tw-mj .tw-mno { text-align: left; font-family: var(--font-d); }
+.tw-menu .tw-mwhen { font-family: var(--font-m); text-align: right; }
+.tw-menu .tw-mm { color: var(--text2); font-size: 12px; }
+.tw-menu .tw-back { font-size: 12px; flex: none; }
+
+/* ---------------------------------------------------------------- shorter windows */
+@media (max-height: 760px) {
+  .two .tw-pick { font-size: 14px; }
+  .two .tw-says { padding: 6px 10px; gap: 5px; }
+}
