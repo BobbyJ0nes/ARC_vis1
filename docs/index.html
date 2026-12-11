@@ -91,17 +91,38 @@
             <p id="storySubtitle" class="story-subtitle">
               Pick a dataset and an event to inspect raw tracking, signals and video together.
             </p>
-            <p id="closerLinks" class="closer-links" hidden>
-              Look closer at this delivery&rsquo;s accelerometer:
-              <a id="closerNeedle" href="needle/index.html">needle</a> sample by sample &middot;
-              <a id="closerBench" href="bench/index.html">bench</a> every jump, measured &middot;
-              <a id="closerPitch" href="pitch/index.html">pitch</a> in 3D, with a hand controller
-            </p>
           </div>
           <div id="provenanceChips" class="chip-stack" aria-label="Event provenance"></div>
         </div>
         <dl id="storyMeta" class="story-meta" aria-label="Event summary"></dl>
       </section>
+
+      <!-- The three closer pages, as parts of this dashboard. Shown for an LBW delivery. Hovering a card renders
+           that page for the delivery in a small window under it; clicking opens it. -->
+      <nav id="closerLinks" class="closer" aria-label="Closer views of this delivery" hidden>
+        <p class="closer-label">Look closer<small>hover to render &middot; click to open</small></p>
+          <a class="closer-card" id="closerNeedle" href="needle/index.html">
+            <span class="closer-step" aria-hidden="true">2</span>
+            <span class="closer-name">needle</span>
+            <span class="closer-say">What the ball felt, one sample at a time</span>
+            <span class="closer-open" aria-hidden="true">open &#8599;</span>
+            <span class="closer-preview" aria-hidden="true"></span>
+          </a>
+          <a class="closer-card" id="closerBench" href="bench/index.html">
+            <span class="closer-step" aria-hidden="true">3</span>
+            <span class="closer-name">bench</span>
+            <span class="closer-say">Every jump in the accelerometer, measured</span>
+            <span class="closer-open" aria-hidden="true">open &#8599;</span>
+            <span class="closer-preview" aria-hidden="true"></span>
+          </a>
+          <a class="closer-card" id="closerPitch" href="pitch/index.html">
+            <span class="closer-step" aria-hidden="true">4</span>
+            <span class="closer-name">pitch</span>
+            <span class="closer-say">The path in 3D, made for a hand controller</span>
+            <span class="closer-open" aria-hidden="true">open &#8599;</span>
+            <span class="closer-preview" aria-hidden="true"></span>
+          </a>
+      </nav>
 
       <div id="loadingOverlay" class="state-overlay" role="status" aria-live="polite" hidden>
         <span class="spinner" aria-hidden="true"></span>

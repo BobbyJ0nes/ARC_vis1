@@ -14,6 +14,7 @@ the question (LBW review): **from the accelerometer and the ball's position alon
 
 68 recorded LBW deliveries. 55,848 samples, one every 5 ms.
 each page goes a step closer. a link carries the delivery you are looking at from one page to the next.
+in the overview the three closer pages sit as cards under the delivery: hover one to render it there, click to open it.
 
 | | page | for | folder |
 |---|---|---|---|

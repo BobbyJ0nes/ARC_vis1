@@ -72,6 +72,19 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
       hrefs: ['closerNeedle', 'closerBench', 'closerPitch'].map((id) => document.getElementById(id).getAttribute('href')) }));
     line(closer.shown && closer.hrefs.join() === 'needle/index.html?d=5,bench/index.html?d=5,pitch/index.html?d=5', 'the overview offers the closer pages for an LBW delivery', closer.hrefs.join(' '));
 
+    // hovering a card renders that page for the delivery in a small window under it
+    const card = await page.locator('#closerBench').boundingBox();
+    await page.mouse.move(card.x + card.width / 2, card.y + card.height / 2, { steps: 4 });
+    await page.waitForFunction(() => { const f = document.querySelector('#closerBench .closer-preview iframe'); return f && f.contentWindow && f.contentWindow.BENCH && f.contentWindow.BENCH.sel; }, null, { timeout: 15000 }).catch(() => {});
+    await wait(400);
+    const hov = await page.evaluate(() => {
+      const c = document.getElementById('closerBench'), f = c.querySelector('.closer-preview iframe'), w = f && f.contentWindow;
+      return { open: c.classList.contains('is-open'), src: f ? f.getAttribute('src') : '', id: w && w.BENCH && w.BENCH.sel ? w.BENCH.sel().id : null,
+        deaf: w && w.RC ? !w.RC.wanted() : null, scrollY: Math.round(scrollY), frames: document.querySelectorAll('.closer-preview iframe').length };
+    });
+    line(hov.open && hov.src === 'bench/index.html?d=5&rc=off' && hov.id === 5 && hov.deaf === true && hov.scrollY === 0 && hov.frames === 1,
+      'hovering a card renders that page for the delivery, and the overview stays put', `${hov.src}: delivery ${hov.id}, deaf to the controller ${hov.deaf}, overview scrolled ${hov.scrollY} px`);
+
     await Promise.all([page.waitForNavigation(), page.click('#closerNeedle')]);
     await page.waitForFunction(() => window.NEEDLE && window.NEEDLE.state && document.getElementById('who').textContent);
     const inNeedle = await page.evaluate(() => ({ who: document.getElementById('who').textContent, at: location.pathname + location.search }));

@@ -212,7 +212,11 @@
   function mark(block) {
     el.querySelectorAll('li[data-di]').forEach((li) => li.setAttribute('aria-current', String(+li.dataset.di === B.state.di)));
     const cur = el.querySelector('li[aria-current="true"]');
-    if (cur) cur.scrollIntoView({ block: block || 'nearest' });
+    if (!cur) return;
+    if (window.top === window) { cur.scrollIntoView({ block: block || 'nearest' }); return; }
+    // rendered inside another page (the overview's hover window): move this list only, never the page around it
+    const box = cur.closest('.rows');
+    if (box) box.scrollTop += cur.getBoundingClientRect().top - box.getBoundingClientRect().top - (box.clientHeight - cur.offsetHeight) / 2;
   }
   /* show the filter buttons as pressed, and the sort menu, to match the state */
   function press() {

@@ -461,10 +461,53 @@ function updateCloserLinks(dataset, id) {
   if (!box) return;
   const on = dataset === 'lbw' && Number.isFinite(Number(id));
   box.hidden = !on;
+  for (const card of box.querySelectorAll('.closer-card.is-open')) closeCloserPreview(card);   // it showed the last delivery
   if (!on) return;
   for (const [el, name] of [['closerNeedle', 'needle'], ['closerBench', 'bench'], ['closerPitch', 'pitch']]) {
     const a = $(el);
     if (a) a.href = `${name}/index.html?d=${id}`;
+  }
+}
+
+/* Hovering or focusing a closer card renders that page for this delivery in a small window under the card:
+   the real page in an <iframe>, scaled down, and deaf to the hand controller (rc=off) so only this page answers
+   it. One at a time. It is taken away when the pointer leaves, so nothing keeps running unseen. */
+function closeCloserPreview(card) {
+  card.classList.remove('is-open');
+  const box = card.querySelector('.closer-preview');
+  if (box) box.replaceChildren();
+}
+function openCloserPreview(card) {
+  const box = card.querySelector('.closer-preview');
+  if (!box) return;
+  for (const other of document.querySelectorAll('.closer-card.is-open')) if (other !== card) closeCloserPreview(other);
+  const href = card.getAttribute('href');
+  const src = href + (href.includes('?') ? '&' : '?') + 'rc=off';
+  if (!box.firstChild || box.firstChild.dataset.src !== src) {
+    const frame = document.createElement('iframe');
+    frame.dataset.src = src;
+    frame.src = src;
+    frame.tabIndex = -1;
+    frame.setAttribute('scrolling', 'no');
+    frame.title = card.querySelector('.closer-name').textContent + ', rendered small';
+    box.replaceChildren(frame);
+  }
+  card.classList.add('is-open');
+}
+function bindCloserPreviews() {
+  let timer = 0;
+  for (const card of document.querySelectorAll('.closer-card')) {
+    card.addEventListener('pointerenter', (e) => {
+      if (e.pointerType === 'touch') return;                       // a tap opens the page; nothing to hover
+      clearTimeout(timer);
+      timer = setTimeout(() => openCloserPreview(card), 140);
+    });
+    card.addEventListener('pointerleave', () => {
+      clearTimeout(timer);
+      timer = setTimeout(() => closeCloserPreview(card), 200);
+    });
+    card.addEventListener('focus', () => openCloserPreview(card));
+    card.addEventListener('blur', () => closeCloserPreview(card));
   }
 }
 
@@ -1572,6 +1615,7 @@ function init() {
   updateSignalsLegend();
   bindControls();
   bindKeyboard();
+  bindCloserPreviews();
   updatePlayUI();
   buildReadouts();
   checkHealth();
