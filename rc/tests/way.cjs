@@ -105,6 +105,44 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
     const back = await page.evaluate(() => ({ title: document.getElementById('storyTitle').textContent, at: location.pathname + location.hash }));
     line(/lbw\/\d+/.test(back.at) && back.at.endsWith('lbw/' + id), 'and the overview opens on it again', `${back.title} at ${back.at}`);
 
+    /* 3. the controller as each page's own keys (rc/keys.js). frames are fed by hand, at the controller's real scale */
+    const frame = (axes, buttons) => ({ axes: Object.assign({ left_h: 0, left_v: 0, right_h: 0, right_v: 0, left_wheel: 0, right_wheel: 0 }, axes || {}), mode: 'normal', buttons: buttons || [] });
+    const feed = (f) => page.evaluate((raw) => window.RC.feed(raw), f);
+    const dial = async (ms) => { for (let t = 0; t < ms; t += 100) { await feed(frame({ left_wheel: 16384 })); await wait(100); } await feed(frame()); };
+    const press = async (name) => { await feed(frame({}, [name])); await wait(120); await feed(frame()); await wait(150); };
+
+    await page.goto(`${BASE}/needle/index.html?d=38&rc=off`);
+    await page.waitForFunction(() => window.NEEDLE && window.RC && document.getElementById('who').textContent);
+    const n0 = await page.evaluate(() => ({ pos: window.NEEDLE.state.pos, who: document.getElementById('who').textContent }));
+    await dial(600);
+    const n1 = await page.evaluate(() => ({ pos: window.NEEDLE.state.pos, playing: window.NEEDLE.state.playing }));
+    await press('C2');
+    const n2 = await page.evaluate(() => document.getElementById('who').textContent);
+    line(n1.pos > n0.pos + 5 && !n1.playing && n2 !== n0.who, 'needle: the left dial moves time, C2 takes the next delivery', `slot ${n0.pos} -> ${n1.pos}, playing ${n1.playing}; ${n0.who} -> ${n2}`);
+
+    await page.goto(`${BASE}/bench/index.html?d=38&rc=off`);
+    await page.waitForFunction(() => window.BENCH && window.BENCH.sel && window.RC);
+    await wait(400);
+    const b0 = await page.evaluate(() => ({ pos: window.BENCH.state.pos, pick: window.BENCH.state.pick && window.BENCH.state.pick.i, mode: window.BENCH.state.mode }));
+    await press('C2');
+    const b1 = await page.evaluate(() => ({ pick: window.BENCH.state.pick && window.BENCH.state.pick.kind, pos: window.BENCH.state.pos }));
+    await dial(600);
+    const b2 = await page.evaluate(() => ({ pos: window.BENCH.state.pos, playing: window.BENCH.state.playing }));
+    await press('REC');
+    const b3 = await page.evaluate(() => window.BENCH.state.mode);
+    line(b1.pick === 'jump' && b2.pos !== b1.pos && !b2.playing && b3 === 'two', 'bench: C2 isolates the next jump, the dial moves time, record changes the view',
+      `pick ${b1.pick}; slot ${b1.pos} -> ${b2.pos}, playing ${b2.playing}; view ${b0.mode} -> ${b3}`);
+
+    await page.goto(`${BASE}/?rc=off#/lbw/38`);
+    await page.waitForFunction(() => { const t = document.getElementById('storyTitle'); return window.RC && t && /38/.test(t.textContent); }, null, { timeout: 15000 });
+    const o0 = await page.evaluate(() => document.getElementById('timeReadout').textContent);
+    await dial(600);
+    const o1 = await page.evaluate(() => document.getElementById('timeReadout').textContent);
+    await press('C2');
+    await page.waitForFunction(() => !/\b38\b/.test(document.getElementById('storyTitle').textContent), null, { timeout: 15000 }).catch(() => {});
+    const o2 = await page.evaluate(() => document.getElementById('storyTitle').textContent);
+    line(o1 !== o0 && !/\b38\b/.test(o2), 'the overview: the dial steps through samples, C2 opens the next event', `time ${o0} -> ${o1}; then ${o2}`);
+
     line(!errors.length, 'no script errors on the way', errors.join(' | ') || 'none');
   } catch (e) {
     line(false, 'the walk ran to its end', e.message);

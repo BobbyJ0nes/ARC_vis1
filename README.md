@@ -39,9 +39,11 @@ each page goes a step closer. a link carries the delivery you are looking at fro
 
 mouse and keys do everything. `?` on bench and on pitch lists them.
 
-**the controller.** a DJI RC (RM330) on the same wifi as the laptop, aircraft off. run the bridge, open pitch.
-left dial: time. right dial: closer, further. right stick: swing round. left stick: slide. back buttons: next jump, next delivery.
+**the controller.** a DJI RC (RM330) on the same wifi as the laptop, aircraft off. run the bridge, open any page from it.
+on every page: left dial is time, the back buttons are the next jump or delivery, pause plays and pauses.
+pitch adds the rest: right dial closer and further, right stick swings round, left stick slides, the C · N · S switch sets how fast the hands act.
 it needs a third-party CLI that is not in this repository. [`rc/README.md`](rc/README.md) has the route and what was measured.
+the published site never looks for a controller unless its address ends in `?rc=on`.
 
 ## the accelerometer as a signal
 
@@ -91,7 +93,7 @@ explorer/   page 1. its source, a read-only Python API over the original data, t
 needle/     page 2. also the rows every page reads (data/raw.js) and the script that makes them
 bench/      page 3. the reading (js/read.js): jumps, holds, their measures
 pitch/      page 4
-rc/         the controller: bridge.mjs (also the local server), rc.js (the page's side), a live check page
+rc/         the controller: bridge.mjs (also the local server), rc.js and keys.js (the page's side), a live check page
 docs/       the published site. generated, do not edit
 ```
 
@@ -105,7 +107,7 @@ node bench/tests/read.test.cjs                      # the reading, in node. need
 node bench/tools/after_contact.cjs                  # the table above
 python explorer/build_site.py --app-only --check    # docs/ matches the sources
 
-node rc/tests/way.cjs                               # walks overview, needle, bench, pitch with one delivery
+node rc/tests/way.cjs                               # walks overview, needle, bench, pitch with one delivery, then the controller on each
 node needle/tests/check.cjs <folder for pictures>   # each page in a headless browser
 node pitch/tests/check.cjs
 node bench/tests/smoke.cjs && node bench/tests/two.cjs && node bench/tests/all.cjs

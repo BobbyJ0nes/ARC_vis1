@@ -284,5 +284,8 @@
   </div>
 
   <script type="module" src="./app.js"></script>
+  <!-- the hand controller, where a local bridge is running (rc/). on the public site it stays off unless ?rc=on -->
+  <script src="./rc/rc.js" defer></script>
+  <script src="./rc/keys.js" defer data-list="#eventList .event-card" data-lens="v"></script>
 </body>
 </html>

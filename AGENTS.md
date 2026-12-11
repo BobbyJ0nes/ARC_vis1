@@ -20,7 +20,7 @@ The accelerometer's axes turn with the ball: never draw or use them as a directi
 | `needle/` | 2 one delivery | the page; `data/raw.js` (the rows every page reads); `js/rows.js`, `js/box.js`, `js/links.js` (shared); `tools/build_rows.py` |
 | `bench/` | 3 every jump | the page; `js/read.js` (the reading: jumps, holds, measures); `data/others.js` (other readers' marks, kept apart); `tools/` |
 | `pitch/` | 4 3D + controller | the page; uses needle's rows, bench's reading and `rc/rc.js` |
-| `rc/` | the controller | `bridge.mjs` (controller bridge and the local server for the whole site), `rc.js` (`window.RC`), `index.html` (live check) |
+| `rc/` | the controller | `bridge.mjs` (controller bridge and the local server for the whole site), `rc.js` (`window.RC`), `keys.js` (the controller as a page's own keys: overview, needle, bench), `index.html` (live check) |
 | `docs/` | published copy | generated. `docs/needle`, `docs/bench`, `docs/pitch`, `docs/rc` are copies of the top-level folders |
 
 Dependencies run one way: pitch → bench → needle. `needle/js/links.js` carries the delivery between pages as `?d=<id>`; the overview uses `#/lbw/<id>`.
@@ -37,6 +37,8 @@ Dependencies run one way: pitch → bench → needle. `needle/js/links.js` carri
 - What another reader said (tracker marks, clip sound, coach notes, session type) stays apart from the recorded samples and is stamped as theirs. Anything computed is stamped `derived` or `fitted` and says how.
 - `rc/bridge.mjs` serves only `docs/` and the four piece folders, on 127.0.0.1. Keep it that way: the repository root also holds private data.
 - The controller's CLI (`dji-rc-joystick`) is third-party and is not committed. It goes in `rc/bin/` (ignored).
+- A page looks for the bridge by itself only from disk or from 127.0.0.1 (`RC.wanted()`). On the public site it needs `?rc=on`: do not make a public page probe a visitor's laptop unasked.
+- Checks that drive a page by hand open it with `?rc=off`, so a controller that happens to be on cannot move it.
 
 ## Run / publish
 - Everything, locally: `node rc/bridge.mjs` → `http://127.0.0.1:5198/` (overview) and `/needle/` `/bench/` `/pitch/` `/rc/`. Works with no controller.

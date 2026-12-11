@@ -6,7 +6,7 @@
 // run: node bench/tests/two.cjs [--shots <folder>]   (with --shots it also saves the four review pictures)
 const path = require('path');
 const { chromium } = require(process.env.PLAYWRIGHT_CORE || 'playwright-core');   // PLAYWRIGHT_CORE: a copy of playwright-core elsewhere
-const url = 'file:///' + path.resolve(__dirname, '..', 'index.html').replace(/\\/g, '/');
+const url = 'file:///' + path.resolve(__dirname, '..', 'index.html').replace(/\\/g, '/') + '?rc=off';   // rc=off: no live controller in a check
 const shotsAt = process.argv.indexOf('--shots');
 const shots = shotsAt > 0 ? process.argv[shotsAt + 1] : null;
 

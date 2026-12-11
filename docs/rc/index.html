@@ -116,8 +116,7 @@
   });
   for (const what of ['live', 'bridge', 'status', 'info', 'mode', 'up']) RC.on(what, () => { chips(); status(); });
   chips(); status();
-  const q = new URLSearchParams(location.search);
-  RC.connect(q.get('rc') || '');
+  RC.connect(RC.asked());
 })();
 </script>
 </body>

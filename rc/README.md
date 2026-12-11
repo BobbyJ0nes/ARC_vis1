@@ -31,10 +31,27 @@ RM330 on the wifi (TCP 40007, last seen at 172.20.10.2)
 
 nothing is installed on the controller. the bridge only reads it.
 
+a page looks for the bridge by itself when it is opened from disk or from the bridge. on the published site it
+does not, unless the address ends in `?rc=on`: a browser asks its visitor before a public page may reach a laptop.
+`?rc=off` keeps a page deaf to the controller.
+
+## what the hands do
+
+| control | overview, needle, bench (`keys.js`) | pitch |
+|---|---|---|
+| left dial | time: one sample at a time, faster the further it is pushed | the same, as a smooth rate |
+| C2, C1 | next, previous jump (bench). held, or where there are no jumps: next, previous delivery | the same |
+| pause | play, pause | the same. held: the usual view |
+| record | the page's views in turn (bench 1 2 3, the overview's side, top, perspective) | the lens. held: the small box |
+| right dial, sticks, shutter | not used | closer and further, swing, slide, all 68 |
+| C · N · S | how fast the dial acts | the same, and on C one sample per touch |
+
 | file | what it holds |
 |---|---|
 | `bridge.mjs` | starts the CLI, re-serves its frames, restarts it if it stops. node built-ins only |
 | `rc.js` | the page's side: sticks and dials as -1..+1, button presses and holds, rest when frames stop |
+| `keys.js` | the controller as a page's own keys, for the overview, needle and bench: dial to arrows, buttons to `j` `k` `space` |
+| `tests/way.cjs` | walks the whole site through the bridge, then feeds controller frames to each page |
 | `index.html` | every control, live, with the furthest each has been seen to go |
 | `seen.json` | written by the bridge: ranges, button names, frames a second at rest and in motion |
 

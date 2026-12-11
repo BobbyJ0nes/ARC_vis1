@@ -60,6 +60,7 @@ it is found from the samples alone: the accelerometer for "still", position for 
 | `←` `→` | one sample. with shift, ten |
 | `↑` `↓` | previous / next delivery |
 | `space` | play / pause |
+| controller | left dial: time. C2, C1: next, previous delivery. pause: play. needs the bridge (`../rc/README.md`) |
 
 ## rebuild the data
 

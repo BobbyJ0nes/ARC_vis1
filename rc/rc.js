@@ -118,6 +118,20 @@
     };
   }
 
+  /* should this page look for the bridge without being asked? a page on disk, or one served from this laptop: yes.
+     a page on the public site: only with ?rc=on (or ?rc=host:port), because a browser asks its visitor before a
+     public page may reach into this laptop. ?rc=off always means no. RC.asked() is the address given, if any. */
+  RC.asked = function () {
+    const v = new URLSearchParams(location.search).get('rc');
+    return v && v !== 'on' && v !== 'off' ? v : '';
+  };
+  RC.wanted = function () {
+    const v = new URLSearchParams(location.search).get('rc');
+    if (v === 'off') return false;
+    if (v) return true;
+    return location.protocol === 'file:' || /^(127\.0\.0\.1|localhost|\[::1\])$/.test(location.hostname);
+  };
+
   /* start listening. url: 'host:port', a full url, or nothing for the usual one. safe to call when no bridge runs. */
   RC.connect = function (url) {
     if (url) RC.url = /^https?:/.test(url) ? url : 'http://' + url + '/events';

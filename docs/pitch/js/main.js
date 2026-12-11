@@ -262,7 +262,8 @@
     $('rc-say').textContent = r.live ? 'controller · ' + (r.mode ? r.mode[0].toUpperCase() : '·') + (r.hz ? ' · ' + r.hz.toFixed(0) + ' Hz' : '') + (r.battery != null ? ' · ' + r.battery + '%' : '')
       : r.bridge ? 'controller quiet' : 'no controller';
     el.title = r.live ? 'the DJI RC is sending frames. C / N / S is its mode switch: how fast the dials and sticks act.'
-      : r.bridge ? 'the bridge is running but the controller is not sending. is it awake, and on this wifi?' : 'no bridge found. start it with: node rc/bridge.mjs';
+      : r.bridge ? 'the bridge is running but the controller is not sending. is it awake, and on this wifi?'
+      : RC.wanted() ? 'no bridge found. start it with: node rc/bridge.mjs' : 'the controller works from a copy on your own laptop: node rc/bridge.mjs, then http://127.0.0.1:5198/pitch/';
   }
 
   /* ---------------------------------------------------------------- drawing */
@@ -429,6 +430,6 @@
   select(at >= 0 ? at : 0);
   home('contact'); if (glide) { Object.assign(P.cam, glide); glide = null; }
   status(); box(true);
-  if (q.get('rc') !== 'off') RC.connect(q.get('rc') || '');
+  if (RC.wanted()) RC.connect(RC.asked());
   requestAnimationFrame(frame);
 })();

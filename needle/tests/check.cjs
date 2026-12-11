@@ -5,7 +5,7 @@
 const path = require('path');
 const { chromium } = require(process.env.PLAYWRIGHT_CORE || 'playwright-core');
 const out = process.argv[2];
-const url = 'file:///' + path.resolve(__dirname, '..', 'index.html').split(path.sep).join('/');
+const url = 'file:///' + path.resolve(__dirname, '..', 'index.html').split(path.sep).join('/') + '?rc=off';   // rc=off: no live controller in a check
 (async () => {
   let browser;
   try { browser = await chromium.launch(); } catch (e) { browser = await chromium.launch({ channel: 'msedge' }); }
